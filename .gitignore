@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# Generated visual-comparison artifacts
+artifacts/
+
+# TypeScript caches
+*.tsbuildinfo
+
+# Local environment files
+.env*
+!.env.example
+
+# Local design sources (large, not required at runtime)
+design/
+
+# Local agent and implementation notes
+AGENTS.md
+DESIGN_NOTES.md
+.agents/
+.aws/
+.codex/
+
+# Logs and OS/editor files
+*.log
+.DS_Store
+Thumbs.db
