@@ -19,7 +19,7 @@
   --color-neutral-600: #526077;
   --color-neutral-950: #23272e;
   --font-sans:
-    var(--font-peyda-local), "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif;
+    var(--font-peyda), "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif;
   --font-brand: "Poppins", Arial, sans-serif;
   --radius-card-sm: 8px;
   --radius-card-lg: 12px;
