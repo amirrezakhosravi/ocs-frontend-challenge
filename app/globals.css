@@ -126,7 +126,10 @@ img { display: block; max-width: 100%; }
 @keyframes hero-content-enter { from { opacity: 0; transform: translate3d(16px,0,0); } to { opacity: 1; transform: translate3d(0,0,0); } }
 
 /* Services */
-.services { height: 1149px; margin-top: -72px; padding-top: 48px; position: relative; z-index: 1; background: #fff; border-radius: 14px 14px 0 0; }
+.services { height: 1149px; margin-top: -80px; padding-top: 48px; position: relative; z-index: 1; background: transparent; border-radius: 0; }
+.services::before { content: ""; position: absolute; z-index: 0; top: 0; right: 0; width: 100%; height: 32px; background: #fff; border-radius: 0 12px 0 0; clip-path: polygon(0 8px, 100% 0, 100% 100%, 0 100%); filter: drop-shadow(0 -5px 10.2px rgba(0, 0, 0, .08)); pointer-events: none; }
+.services::after { content: ""; position: absolute; z-index: 1; top: 8px; right: 0; bottom: 0; left: 0; background: #fff; pointer-events: none; }
+.services > .wrap { position: relative; z-index: 2; }
 .section-heading h2 { margin: 0; color: var(--blue); font-size: 21px; line-height: 1.35; font-weight: 700; }
 .section-heading p { margin: 9px 0 0; color: var(--muted); font-size: 14px; line-height: 1.7; }
 .section-heading--center { text-align: center; }
