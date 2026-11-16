@@ -516,6 +516,7 @@ img {
   z-index: 1;
   background: transparent;
   border-radius: 0;
+  filter: drop-shadow(0 -5px 5.16px rgba(0, 0, 0, 0.08));
 }
 .services::before {
   content: "";
@@ -583,6 +584,25 @@ img {
 }
 .services .section-heading {
   height: 74px;
+}
+.services .section-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.014em;
+}
+.services .section-heading .gold-dash {
+  width: 24px;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(240, 165, 16, 0) 0%, #f0a510 100%);
+}
+.services .section-heading p {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: -0.014em;
 }
 .service-grid {
   margin-top: 24px;
@@ -743,7 +763,10 @@ img {
 }
 .price-section .section-heading .gold-dash {
   width: 24px;
+  height: 4px;
   margin-top: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(240, 165, 16, 0) 0%, #f0a510 100%);
 }
 .price-section .section-heading p {
   margin-top: 4px;
