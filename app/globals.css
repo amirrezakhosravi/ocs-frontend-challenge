@@ -1318,7 +1318,7 @@ img {
   gap: 8px;
   direction: ltr;
 }
-.article-controls a {
+.article-controls button {
   width: 40px;
   height: 40px;
   flex: 0 0 40px;
@@ -1327,10 +1327,15 @@ img {
   border: 0.5px solid #016596;
   border-radius: 8px;
   background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
-.article-controls a.article-controls__primary {
+.article-controls button.article-controls__primary {
   border-color: #016596;
   background: #016596;
+}
+.article-controls button:disabled {
+  cursor: default;
 }
 .article-controls img {
   width: 20px;
@@ -1374,6 +1379,42 @@ img {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
   direction: rtl;
+}
+.article-grid.is-left-out {
+  animation: articles-left-out 180ms ease-in both;
+}
+.article-grid.is-left-in {
+  animation: articles-left-in 180ms ease-out both;
+}
+.article-grid.is-right-out {
+  animation: articles-right-out 180ms ease-in both;
+}
+.article-grid.is-right-in {
+  animation: articles-right-in 180ms ease-out both;
+}
+@keyframes articles-left-out {
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+@keyframes articles-left-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes articles-right-out {
+  to {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes articles-right-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
 }
 .article-card {
   position: relative;
@@ -2590,7 +2631,7 @@ img {
     flex-basis: 76px;
     gap: 8px;
   }
-  .article-controls a {
+  .article-controls button {
     width: 34px;
     height: 34px;
   }
@@ -2800,6 +2841,9 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .article-grid {
+    animation: none;
+  }
   .vehicle-track {
     transition: none;
   }
