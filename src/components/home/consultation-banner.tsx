@@ -16,7 +16,7 @@ export function ConsultationBanner() {
         <h2 id="consultation-title">{messages.home.consultation.title}</h2>
         <p>{messages.home.consultation.description}</p>
         <a href="#contact">
-          <img src="/assets/icons/consultation-arrow-left.svg" alt="" width="24" height="24" />
+          <Image src="/assets/icons/consultation-arrow-left.svg" alt="" width={24} height={24} unoptimized />
           <span>{messages.home.consultation.action}</span>
         </a>
       </div>

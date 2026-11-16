@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { messages } from "@/i18n";
 
 const rateWidths = [152, 138, 162, 155, 172, 168, 162, 160, 150] as const;
@@ -21,22 +22,24 @@ export function CurrencyTicker() {
                   <div className="currency-ticker__item-wrap" key={currency}>
                     <p className="currency-ticker__item" style={{ width }}>
                       <span className="currency-ticker__price">
-                        <img
+                        <Image
                           src={`${assetRoot}/I1-3714-4034-32981-691-5805-4028-31913-3585-67804.svg`}
                           alt=""
-                          width="22"
-                          height="10"
+                          width={22}
+                          height={10}
+                          unoptimized
                         />
                         <b>{rate}</b>
                       </span>
                       <span className="currency-ticker__currency">{currency}</span>
                     </p>
-                    <img
+                    <Image
                       className="currency-ticker__divider"
                       src={`${assetRoot}/I1-3714-4050-32453.svg`}
                       alt=""
-                      width="7"
-                      height="29"
+                      width={7}
+                      height={29}
+                      unoptimized
                     />
                   </div>
                 ))}
@@ -48,11 +51,12 @@ export function CurrencyTicker() {
         <div className="currency-ticker__action">
           <span className="currency-ticker__blur" aria-hidden="true" />
           <a className="currency-ticker__button" href="#rates">
-            <img
+            <Image
               src={`${assetRoot}/I1-3714-4198-30160.svg`}
               alt=""
-              width="16"
-              height="16"
+              width={16}
+              height={16}
+              unoptimized
             />
             <span>{messages.home.currencyTicker.action}</span>
           </a>

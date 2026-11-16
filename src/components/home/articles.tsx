@@ -18,10 +18,10 @@ export function Articles() {
         <header className="articles__heading">
           <div className="article-controls" aria-label={messages.home.articles.navigationLabel}>
             <a className="article-controls__primary" href="#articles" aria-label={messages.home.articles.newerLabel}>
-              <img src={`${iconRoot}/I1-3722-293-21484.svg`} alt="" width="20" height="20" />
+              <Image src={`${iconRoot}/I1-3722-293-21484.svg`} alt="" width={20} height={20} unoptimized />
             </a>
             <a href="#articles" aria-label={messages.home.articles.olderLabel}>
-              <img src={`${iconRoot}/I1-3723-293-22240.svg`} alt="" width="20" height="20" />
+              <Image src={`${iconRoot}/I1-3723-293-22240.svg`} alt="" width={20} height={20} unoptimized />
             </a>
           </div>
           <div className="section-heading section-heading--right">
@@ -50,22 +50,24 @@ export function Articles() {
                   <p>{article.summary}</p>
                 </div>
                 <a href="#articles" aria-label={messages.home.articles.readMoreLabel(article.title)}>
-                  <img
+                  <Image
                     src={`${iconRoot}/I1-3726-3626-71607-763-1453-3626-71734-293-22726.svg`}
                     alt=""
-                    width="20"
-                    height="20"
+                    width={20}
+                    height={20}
+                    unoptimized
                   />
                 </a>
               </div>
               <div className="article-card__date">
                 <span className="article-card__date-pill">
                   <span>{messages.home.articles.date}</span>
-                  <img
+                  <Image
                     src={`${iconRoot}/I1-3726-3626-71566-763-1500-763-1453-3624-71445-655-11746.svg`}
                     alt=""
-                    width="12"
-                    height="12"
+                    width={12}
+                    height={12}
+                    unoptimized
                   />
                 </span>
                 <small>{messages.home.articles.author}</small>
@@ -74,7 +76,7 @@ export function Articles() {
           ))}
         </div>
         <a className="more-articles" href="#articles">
-          <img src={`${iconRoot}/I1-3730-293-23072.svg`} alt="" width="24" height="24" />
+          <Image src={`${iconRoot}/I1-3730-293-23072.svg`} alt="" width={24} height={24} unoptimized />
           <span>{messages.home.articles.more}</span>
         </a>
       </div>
