@@ -3,45 +3,16 @@
 import { useEffect, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { Chevron } from "@/components/ui/chevron";
+import { messages } from "@/i18n";
 
-const slides = [
-  {
-    tab: "امور گمرکی",
-    image: "/assets/images/hero-slides/customs-port.jpg",
-    imageAlt: "کانتینرهای حمل کالا و جرثقیل‌های بندر در غروب",
-    eyebrow: "انجام کلیه امور گمرکی",
-    title: "بازرگانی اصولی شجاعی",
-    tags: ["حمل", "ترخیص", "انبارداری", "ثبت سفارش"],
-    description: "هر قدم با یک کارشناس هماهنگ‌کننده و برآورد آنلاین همان لحظه",
-  },
-  {
-    tab: "خودرو",
-    image: "/assets/images/hero-mercedes-g-class.jpg",
-    imageAlt: "خودروی مرسدس بنز کلاس G در فضای صخره‌ای",
-    eyebrow: "خودروهای صفر و کارکرده موجود",
-    title: "قیمت روز به دلار،\nپلاک ارس و ماکو",
-    tags: ["خرید", "سفارش خاص", "حمل و نقل", "ترانزیت"],
-    description: "خرید از موجودی یا سفارش خودروی خاص از دبی؛ پیش‌فاکتور، قرارداد، ترخیص و تحویل",
-  },
-  {
-    tab: "کشنده",
-    image: "/assets/images/hero-slides/trucks-mercedes.png",
-    imageAlt: "دو کشنده سفید مرسدس بنز در جاده",
-    eyebrow: "کشنده‌های وارداتی از اروپا و ترکیه",
-    title: "ثبت سفارش یا اسقاط، ترخیص و پلاک",
-    tags: ["خرید", "سفارش خاص", "حمل و نقل", "ترانزیت"],
-    description: "کشنده‌های موجود با وضعیت گمرکی و قیمت یورو، یا سفارش کشنده خاص با مشخصات دلخواه",
-  },
-  {
-    tab: "حمل بین‌الملل",
-    image: "/assets/images/hero-slides/international-shipping.jpg",
-    imageAlt: "هواپیمای باربری و تجهیزات حمل و نقل بین‌المللی",
-    eyebrow: "حمل دریایی، زمینی و ریلی بار کامل",
-    title: "از چین، ترکیه و\nاروپا تا گمرک مقصد",
-    tags: ["بین المللی", "داخلی", "دریایی", "ریلی"],
-    description: "محاسبه خودکار تعداد کانتینر یا تریلی بر اساس وزن و حجم، همراه بیمه و اسناد حمل",
-  },
+const slideImages = [
+  "/assets/images/hero-slides/customs-port.jpg",
+  "/assets/images/hero-mercedes-g-class.jpg",
+  "/assets/images/hero-slides/trucks-mercedes.png",
+  "/assets/images/hero-slides/international-shipping.jpg",
 ] as const;
+
+const slides = messages.home.hero.slides.map((content, index) => ({ ...content, image: slideImages[index] }));
 
 const slideDuration = 5000;
 
@@ -103,14 +74,14 @@ export function HeroSlider() {
             <h1 id="hero-title">{slide.title}</h1>
           </div>
           <div className="hero__details">
-            <ul className="hero__tags" aria-label={`خدمات ${slide.tab}`}>
+            <ul className="hero__tags" aria-label={messages.home.hero.servicesLabel(slide.tab)}>
               {slide.tags.map((tag) => <li key={tag}>{tag}</li>)}
             </ul>
             <p className="hero__description">{slide.description}</p>
           </div>
-          <a className="primary-button" href="#services">مشاهده خدمات <Chevron /></a>
+          <a className="primary-button" href="#services">{messages.home.hero.viewServices} <Chevron /></a>
         </div>
-        <div className="hero__tabs" role="tablist" aria-label="دسته‌بندی خدمات">
+        <div className="hero__tabs" role="tablist" aria-label={messages.home.hero.tabsLabel}>
           {slides.map(({ tab }, index) => (
             <button
               type="button"

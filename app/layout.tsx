@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "@fontsource/poppins/500.css";
+import { messages } from "@/i18n";
 import "./globals.css";
 
 const peyda = localFont({
@@ -20,9 +21,8 @@ const peyda = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "شرکت بازرگانی اصولی شجاعی | خدمات گمرکی و حمل‌ونقل",
-  description:
-    "خدمات واردات و صادرات کالا، ترخیص، حمل‌ونقل و واردات خودرو با شرکت بازرگانی اصولی شجاعی.",
+  title: messages.layout.metadata.title,
+  description: messages.layout.metadata.description,
 };
 
 export default function RootLayout({

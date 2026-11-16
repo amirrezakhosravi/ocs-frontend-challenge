@@ -1,26 +1,13 @@
-type ExchangeRate = {
-  currency: string;
-  rate: string;
-  width: number;
-};
+import { messages } from "@/i18n";
 
-const rates: ExchangeRate[] = [
-  { currency: "لیر سوریه", rate: "۲٬۲۴۳", width: 152 },
-  { currency: "دینار عراق", rate: "۱۷۵", width: 138 },
-  { currency: "روپیه پاکستان", rate: "۹۶۴", width: 162 },
-  { currency: "روپیه هند", rate: "۲٬۸۵۶", width: 155 },
-  { currency: "دلار سنگاپور", rate: "۲۱۳٬۰۰۰", width: 172 },
-  { currency: "دلار نیوزلند", rate: "۱۵۴٬۹۰۰", width: 168 },
-  { currency: "دلار استرالیا", rate: "۱۹۱٬۵۰۰", width: 162 },
-  { currency: "دلار کانادا", rate: "۱۹۴٬۴۰۰", width: 160 },
-  { currency: "ین ژاپن", rate: "۱۷۳٬۳۰۰", width: 150 },
-];
+const rateWidths = [152, 138, 162, 155, 172, 168, 162, 160, 150] as const;
+const rates = messages.home.currencyTicker.rates.map((content, index) => ({ ...content, width: rateWidths[index] }));
 
 const assetRoot = "/assets/icons/rates";
 
 export function CurrencyTicker() {
   return (
-    <section className="currency-ticker" aria-label="نرخ امروز ارز">
+    <section className="currency-ticker" aria-label={messages.home.currencyTicker.sectionLabel}>
       <div className="currency-ticker__bar">
         <div className="currency-ticker__rates" id="rates">
           <div className="currency-ticker__track">
@@ -67,7 +54,7 @@ export function CurrencyTicker() {
               width="16"
               height="16"
             />
-            <span>نرخ ارز امروز</span>
+            <span>{messages.home.currencyTicker.action}</span>
           </a>
         </div>
       </div>

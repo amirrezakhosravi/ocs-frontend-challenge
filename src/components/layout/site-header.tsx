@@ -1,10 +1,11 @@
 import Image from "next/image";
 import { BrandLogo } from "@/components/ui/brand-logo";
+import { messages } from "@/i18n";
 
 export function SiteHeader() {
   return (
     <header className="site-header" id="top">
-      <nav className="topbar wrap" aria-label="ناوبری اصلی">
+      <nav className="topbar wrap" aria-label={messages.layout.header.navigationLabel}>
         <svg className="topbar__edge" viewBox="0 0 20 64" aria-hidden="true" focusable="false">
           <path d="M20 64V0H14.693C7.102 0 1.419 6.9592 2.935 14.397L11.658 57.187C12.466 61.1518 15.954 64 20 64Z" fill="white" />
         </svg>
@@ -12,17 +13,17 @@ export function SiteHeader() {
           <div className="topbar__actions">
             <a className="login-link" href="#contact">
               <Image src="/assets/icons/header-login-figma.svg" alt="" width={16} height={16} unoptimized />
-              <span>ورود | ثبت نام</span>
+              <span>{messages.layout.header.login}</span>
             </a>
             <a className="topbar__consult" href="#consultation">
               <Image src="/assets/icons/header-call-figma.svg" alt="" width={16} height={16} unoptimized />
-              <span>مشاوره</span>
+              <span>{messages.layout.header.consultation}</span>
             </a>
           </div>
           <div className="topbar__brand-menu">
             <a className="topbar__home" href="#top">
               <Image src="/assets/icons/header-home-figma.svg" alt="" width={16} height={16} unoptimized />
-              <span>خانه</span>
+              <span>{messages.layout.header.home}</span>
             </a>
             <BrandLogo />
           </div>
