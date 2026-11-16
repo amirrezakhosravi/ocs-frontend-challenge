@@ -798,16 +798,49 @@ img {
   left: -96px;
   width: 1112px;
   height: 203.57px;
+}
+.vehicle-track {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1112px;
+  height: 203.57px;
   display: flex;
   flex-direction: row;
   gap: 8px;
   direction: rtl;
+  will-change: transform;
+}
+.vehicle-track.is-advancing {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translateX(-224px);
 }
 .vehicle-card {
   position: relative;
   flex: 0 0 216px;
   width: 216px;
   height: 203.57px;
+}
+.vehicle-card--loop-clone {
+  position: absolute;
+  top: 0;
+  left: 1120px;
+  opacity: 0;
+  pointer-events: none;
+}
+.vehicle-track.is-advancing .vehicle-card--loop-clone {
+  animation: vehicle-loop-fade-in 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes vehicle-loop-fade-in {
+  0% {
+    opacity: 0;
+  }
+  35% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
 }
 .vehicle-card__meta {
   width: 208px;
@@ -1041,10 +1074,14 @@ img {
   display: grid;
   place-items: center;
   border: 0;
+  padding: 0;
   border-radius: 8px;
   background: #fff;
   box-shadow: 0 4px 8px #0f172a26;
   cursor: pointer;
+}
+.listing-row__next:disabled {
+  cursor: default;
 }
 .listing-link {
   flex: 0 0 28px;
@@ -2053,14 +2090,10 @@ img {
     left: 0;
     width: 100%;
     height: 204px;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
+    overflow: hidden;
   }
   .vehicle-card {
     flex: 0 0 216px;
-    scroll-snap-align: start;
   }
   .price-promo {
     display: none;
@@ -2767,6 +2800,12 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .vehicle-track {
+    transition: none;
+  }
+  .vehicle-track.is-advancing .vehicle-card--loop-clone {
+    animation: none;
+  }
   .currency-ticker__track {
     animation: none;
   }

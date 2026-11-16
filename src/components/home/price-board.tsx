@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
 import { messages } from "@/i18n";
 
@@ -35,9 +38,9 @@ const truckAssets: Record<TruckId, VehicleAsset> = {
 const cars: readonly Vehicle[] = messages.home.priceBoard.cars.map((content) => ({ ...content, ...carAssets[content.id] }));
 const trucks: readonly Vehicle[] = messages.home.priceBoard.trucks.map((content) => ({ ...content, ...truckAssets[content.id] }));
 
-function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
+function VehicleCard({ vehicle, loopClone = false }: { vehicle: Vehicle; loopClone?: boolean }) {
   return (
-    <article className="vehicle-card">
+    <article className={`vehicle-card${loopClone ? " vehicle-card--loop-clone" : ""}`} aria-hidden={loopClone || undefined} inert={loopClone || undefined}>
       <div className="vehicle-card__meta">
         <h3 dir={vehicle.titleDir}>{vehicle.name}</h3>
         <div className="vehicle-card__meta-line">
@@ -78,15 +81,41 @@ function PromoCard({ kind }: { kind: "cars" | "trucks" }) {
 }
 
 function VehicleRow({ kind, items }: { kind: "cars" | "trucks"; items: readonly Vehicle[] }) {
+  const [orderedItems, setOrderedItems] = useState(() => [...items]);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const label = kind === "cars" ? messages.home.priceBoard.viewCarsLabel : messages.home.priceBoard.viewTrucksLabel;
+  const enteringItem = orderedItems.at(-1);
+
+  function moveVehicles() {
+    if (isAnimating) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setOrderedItems((current) => [current[current.length - 1], ...current.slice(0, -1)]);
+      return;
+    }
+
+    setIsAnimating(true);
+  }
+
+  function finishMove(event: React.TransitionEvent<HTMLDivElement>) {
+    if (event.target !== event.currentTarget || event.propertyName !== "transform") return;
+
+    setOrderedItems((current) => [current[current.length - 1], ...current.slice(0, -1)]);
+    setIsAnimating(false);
+  }
+
   return (
     <div className="listing-row">
       <div className="vehicle-list">
-        {items.map((vehicle) => <VehicleCard vehicle={vehicle} key={vehicle.id} />)}
+        <div className={`vehicle-track${isAnimating ? " is-advancing" : ""}`} onTransitionEnd={finishMove}>
+          {orderedItems.map((vehicle) => <VehicleCard vehicle={vehicle} key={vehicle.id} />)}
+          {isAnimating && enteringItem ? <VehicleCard vehicle={enteringItem} loopClone key={`${enteringItem.id}-loop-clone`} /> : null}
+        </div>
       </div>
       <PromoCard kind={kind} />
-      <a className="listing-row__next" href="#consultation" aria-label={kind === "cars" ? messages.home.priceBoard.viewCarsLabel : messages.home.priceBoard.viewTrucksLabel}>
+      <button className="listing-row__next" type="button" onClick={moveVehicles} disabled={isAnimating} aria-label={label}>
         <Image src="/assets/icons/price-list-arrow.svg" width={20} height={20} alt="" aria-hidden="true" />
-      </a>
+      </button>
     </div>
   );
 }
