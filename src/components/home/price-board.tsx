@@ -3,6 +3,7 @@ import Image from "next/image";
 type Vehicle = {
   name: string;
   photo: string;
+  originalPhoto?: string;
   logo: string;
   logoSize: 20 | 24;
   details: readonly string[];
@@ -14,7 +15,7 @@ const cars: readonly Vehicle[] = [
   { name: "ام جی ۵", photo: "car-mg", logo: "car-mg", logoSize: 20, details: ["۲۰۲۶", "برقی", "2.0 لیتر توربو", "اتومات"] },
   { name: "تویوتا کمری LE", photo: "car-camry", logo: "car-camry", logoSize: 20, details: ["۲۰۲۶", "برقی", "2.0 لیتر توربو", "اتومات"] },
   { name: "A250", photo: "car-mercedes", logo: "car-mercedes", logoSize: 20, details: ["۲۰۲۶", "برقی", "2.0 لیتر توربو", "اتومات"] },
-  { name: "اوتلندر اچ‌لاین تیپ دو", photo: "car-mitsubishi", logo: "car-mitsubishi", logoSize: 20, details: ["۲۰۲۶", "برقی", "2.0 لیتر توربو", "اتومات"] },
+  { name: "اوتلندر اچ‌لاین تیپ دو", photo: "car-mitsubishi", originalPhoto: "/assets/images/price-original/9c7bc32253bb8d4e3ffb458145d5ee73f8e60ca5.png", logo: "car-mitsubishi", logoSize: 20, details: ["۲۰۲۶", "برقی", "2.0 لیتر توربو", "اتومات"] },
 ];
 
 const trucks: readonly Vehicle[] = [
@@ -22,7 +23,7 @@ const trucks: readonly Vehicle[] = [
   { name: "Volvo FH ۵۰۰", photo: "truck-volvo", logo: "truck-volvo", logoSize: 20, details: ["۲۰۲۶", "فول کالر", "فول آپشن"], titleDir: "ltr" },
   { name: "Renault T ۵۲۰", photo: "truck-renault", logo: "truck-renault", logoSize: 20, details: ["۲۰۲۶", "فول کالر", "فول آپشن"], titleDir: "ltr" },
   { name: "Scania R ۴۵۰", photo: "truck-scania", logo: "truck-scania", logoSize: 20, details: ["۲۰۲۶", "فول کالر", "فول آپشن"], titleDir: "ltr" },
-  { name: "MAN TGX ۵۱۰", photo: "truck-man", logo: "truck-man", logoSize: 20, details: ["۲۰۲۶", "فول کالر", "فول آپشن"], titleDir: "ltr" },
+  { name: "MAN TGX ۵۱۰", photo: "truck-man", originalPhoto: "/assets/images/price-original/5483fb1f08a926e6e68827a47af2314be795458f.png", logo: "truck-man", logoSize: 20, details: ["۲۰۲۶", "فول کالر", "فول آپشن"], titleDir: "ltr" },
 ];
 
 function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
@@ -34,11 +35,14 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
           <a className="vehicle-card__open" href="#consultation" aria-label={`درخواست اطلاعات ${vehicle.name}`}>
             <Image src="/assets/icons/price-card-arrow.svg" width={12} height={12} alt="" aria-hidden="true" />
           </a>
-          <p className="vehicle-card__price"><span>تومان</span><b dir="ltr">9,۵00٬۰۰۰٬۰۰۰</b></p>
+          <p className="vehicle-card__price">
+            <Image src="/assets/icons/price-currency-toman.svg" width={22} height={10} alt="تومان" />
+            <b dir="ltr">9,۵00٬۰۰۰٬۰۰۰</b>
+          </p>
         </div>
       </div>
-      <div className="vehicle-card__photo">
-        <Image src={`/assets/images/price-photo-${vehicle.photo}.png`} alt={vehicle.name} fill sizes="216px" unoptimized />
+      <div className={`vehicle-card__photo${vehicle.originalPhoto ? ` vehicle-card__photo--exact vehicle-card__photo--${vehicle.photo}` : ""}`}>
+        <Image src={vehicle.originalPhoto ?? `/assets/images/price-photo-${vehicle.photo}.png`} alt={vehicle.name} fill sizes="216px" unoptimized />
         <Image className="vehicle-card__logo" src={`/assets/icons/price-logo-${vehicle.logo}.svg`} alt="" aria-hidden="true" width={vehicle.logoSize} height={vehicle.logoSize} />
         <div className="vehicle-card__caption">
           {vehicle.details.map((detail) => <span key={detail}>{detail}</span>)}
