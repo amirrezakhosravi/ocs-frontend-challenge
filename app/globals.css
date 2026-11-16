@@ -102,8 +102,8 @@ img { display: block; max-width: 100%; }
 .hero__heading { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .hero__details { width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 .eyebrow { color: #f0a510; font-size: 20px; line-height: 32px; letter-spacing: -.014em; font-weight: 600; margin: 0; width: 100%; }
-.hero__scribble { display: block; width: 103.7892px; height: 13.0465px; margin: 0; background: url('/assets/icons/hero/4-7522.svg') center / 100% 100% no-repeat; }
-.hero__scribble::after { display: none; }
+.hero__scribble { display: block; width: 103.7892px; height: 13.0465px; margin: 0; position: relative; overflow: visible; }
+.hero__scribble::before { content: ""; position: absolute; top: -1.99px; left: -2.6px; width: 107.1px; height: 16.28px; background: url('/assets/icons/hero/4-7522.svg') center / 100% 100% no-repeat; }
 .hero h1 { width: 100%; font-size: 48px; line-height: 60px; letter-spacing: -.014em; margin: 0; font-weight: 700; white-space: pre-line; }
 .hero__copy--customs h1 { white-space: nowrap; }
 .hero__tags { margin: 0; padding: 0; display: flex; list-style: none; gap: 8px; }
