@@ -2,16 +2,18 @@ import Image from "next/image";
 import { messages } from "@/i18n";
 
 // Transparent Photo layers exported from the six Figma service cards at 1×.
-const servicePhotos = [
-  "service-photo-cars.png",
-  "service-photo-truck.png",
-  "service-photo-shipping.png",
-  "service-photo-import-export.png",
-  "service-photo-storage.png",
-  "service-photo-orders.png",
-] as const;
+type ServiceId = (typeof messages.home.services.cards)[number]["id"];
 
-const services = messages.home.services.cards.map((content, index) => ({ ...content, photo: servicePhotos[index] }));
+const servicePhotos: Record<ServiceId, string> = {
+  cars: "service-photo-cars.png",
+  trucks: "service-photo-truck.png",
+  shipping: "service-photo-shipping.png",
+  trade: "service-photo-import-export.png",
+  storage: "service-photo-storage.png",
+  orders: "service-photo-orders.png",
+};
+
+const services = messages.home.services.cards.map((content) => ({ ...content, photo: servicePhotos[content.id] }));
 
 export function Services() {
   return (
@@ -24,7 +26,7 @@ export function Services() {
         </header>
         <div className="service-grid">
           {services.map((service) => (
-            <article className="service-card" key={service.english}>
+            <article className="service-card" key={service.id}>
               <span className="service-card__english" dir="ltr" aria-hidden="true">{service.english}</span>
               <div className="service-card__art">
                 <Image src={`/assets/images/${service.photo}`} alt={service.alt} fill sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1050px) 50vw, 411px" />

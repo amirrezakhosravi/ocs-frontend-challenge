@@ -1,8 +1,21 @@
 import Image from "next/image";
 import { messages } from "@/i18n";
 
-const rateWidths = [152, 138, 162, 155, 172, 168, 162, 160, 150] as const;
-const rates = messages.home.currencyTicker.rates.map((content, index) => ({ ...content, width: rateWidths[index] }));
+type CurrencyId = (typeof messages.home.currencyTicker.rates)[number]["id"];
+
+const rateWidths: Record<CurrencyId, number> = {
+  syp: 152,
+  iqd: 138,
+  pkr: 162,
+  inr: 155,
+  sgd: 172,
+  nzd: 168,
+  aud: 162,
+  cad: 160,
+  jpy: 150,
+};
+
+const rates = messages.home.currencyTicker.rates.map((content) => ({ ...content, width: rateWidths[content.id] }));
 
 const assetRoot = "/assets/icons/rates";
 
@@ -18,8 +31,8 @@ export function CurrencyTicker() {
                 key={copyIndex}
                 aria-hidden={copyIndex === 1 ? true : undefined}
               >
-                {rates.map(({ currency, rate, width }) => (
-                  <div className="currency-ticker__item-wrap" key={currency}>
+                {rates.map(({ id, currency, rate, width }) => (
+                  <div className="currency-ticker__item-wrap" key={id}>
                     <p className="currency-ticker__item" style={{ width }}>
                       <span className="currency-ticker__price">
                         <Image

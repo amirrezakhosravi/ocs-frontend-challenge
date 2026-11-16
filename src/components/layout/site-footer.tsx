@@ -3,7 +3,17 @@ import { messages } from "@/i18n";
 
 const footerAsset = "/assets/icons/footer/";
 
-const footerLinkTargets = ["#top", "#services", "#services", "#services", "#services", "#services", "#services"] as const;
+type FooterLinkId = (typeof messages.layout.footer.links)[number]["id"];
+
+const footerLinkTargets: Record<FooterLinkId, string> = {
+  home: "#top",
+  cars: "#services",
+  trucks: "#services",
+  shipping: "#services",
+  trade: "#services",
+  storage: "#services",
+  orders: "#services",
+};
 
 function FooterIcon({ file, alt = "" }: { file: string; alt?: string }) {
   return <Image src={`${footerAsset}${file}`} width={20} height={20} alt={alt} loading="eager" unoptimized />;
@@ -42,10 +52,9 @@ export function SiteFooter() {
         </div>
         <nav className="footer-nav" aria-label={messages.layout.footer.navigationLabel}>
           <div className="footer-nav__links">
-            {messages.layout.footer.links.map((label, index) => (
-              // Link targets are navigation config, while labels live in the locale dictionary.
-              <a href={footerLinkTargets[index]} key={label}>
-                {index === 0 && <FooterIcon file="I1-3744-2176-22607.svg" />}
+            {messages.layout.footer.links.map(({ id, label }) => (
+              <a href={footerLinkTargets[id]} key={id}>
+                {id === "home" && <FooterIcon file="I1-3744-2176-22607.svg" />}
                 {label}
               </a>
             ))}

@@ -2,17 +2,19 @@ import Image from "next/image";
 import { HeroSlider } from "@/components/home/hero-slider";
 import { messages } from "@/i18n";
 
-const storyImages = [
-  "shortcut-car-import.png",
-  "shortcut-truck-transport.jpg",
-  "shortcut-inspection.jpg",
-  "shortcut-loading.jpg",
-  "shortcut-china-shipping.jpg",
-  "shortcut-transit.jpg",
-  "shortcut-warehouse.jpg",
-  "shortcut-product-sourcing.jpg",
-  "shortcut-customs-clearance.jpg",
-] as const;
+type ShortcutId = (typeof messages.home.hero.shortcuts)[number]["id"];
+
+const storyImages: Record<ShortcutId, string> = {
+  cars: "shortcut-car-import.png",
+  trucks: "shortcut-truck-transport.jpg",
+  inspection: "shortcut-inspection.jpg",
+  loading: "shortcut-loading.jpg",
+  chinaShipping: "shortcut-china-shipping.jpg",
+  transit: "shortcut-transit.jpg",
+  warehouse: "shortcut-warehouse.jpg",
+  currency: "shortcut-product-sourcing.jpg",
+  customs: "shortcut-customs-clearance.jpg",
+};
 
 export function Hero() {
   return (
@@ -28,10 +30,10 @@ export function Hero() {
         </defs>
       </svg>
       <nav className="shortcut-nav" aria-label={messages.home.hero.shortcutNavigationLabel}>
-        {messages.home.hero.shortcuts.map((label, index) => (
-          <a href="#services" className="shortcut" key={label}>
+        {messages.home.hero.shortcuts.map(({ id, label }) => (
+          <a href="#services" className="shortcut" key={id}>
             <span className="shortcut__image">
-              <Image src={`/assets/images/${storyImages[index]}`} alt="" fill sizes="80px" unoptimized />
+              <Image src={`/assets/images/${storyImages[id]}`} alt="" fill sizes="80px" unoptimized />
             </span>
             <span>{label}</span>
           </a>

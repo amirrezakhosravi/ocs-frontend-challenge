@@ -2,6 +2,7 @@ import Image from "next/image";
 import { messages } from "@/i18n";
 
 type Vehicle = {
+  id: string;
   name: string;
   photo: string;
   originalPhoto?: string;
@@ -12,25 +13,27 @@ type Vehicle = {
 };
 
 type VehicleAsset = Pick<Vehicle, "photo" | "originalPhoto" | "logo" | "logoSize" | "titleDir">;
+type CarId = (typeof messages.home.priceBoard.cars)[number]["id"];
+type TruckId = (typeof messages.home.priceBoard.trucks)[number]["id"];
 
-const carAssets: readonly VehicleAsset[] = [
-  { photo: "car-cross", logo: "car-cross", logoSize: 24 },
-  { photo: "car-mg", logo: "car-mg", logoSize: 20 },
-  { photo: "car-camry", logo: "car-camry", logoSize: 20 },
-  { photo: "car-mercedes", logo: "car-mercedes", logoSize: 20 },
-  { photo: "car-mitsubishi", originalPhoto: "/assets/images/price-original/9c7bc32253bb8d4e3ffb458145d5ee73f8e60ca5.png", logo: "car-mitsubishi", logoSize: 20 },
-];
+const carAssets: Record<CarId, VehicleAsset> = {
+  cross: { photo: "car-cross", logo: "car-cross", logoSize: 24 },
+  mg5: { photo: "car-mg", logo: "car-mg", logoSize: 20 },
+  camry: { photo: "car-camry", logo: "car-camry", logoSize: 20 },
+  a250: { photo: "car-mercedes", logo: "car-mercedes", logoSize: 20 },
+  outlander: { photo: "car-mitsubishi", originalPhoto: "/assets/images/price-original/9c7bc32253bb8d4e3ffb458145d5ee73f8e60ca5.png", logo: "car-mitsubishi", logoSize: 20 },
+};
 
-const truckAssets: readonly VehicleAsset[] = [
-  { photo: "truck-daf", logo: "truck-daf", logoSize: 24, titleDir: "ltr" },
-  { photo: "truck-volvo", logo: "truck-volvo", logoSize: 20, titleDir: "ltr" },
-  { photo: "truck-renault", logo: "truck-renault", logoSize: 20, titleDir: "ltr" },
-  { photo: "truck-scania", logo: "truck-scania", logoSize: 20, titleDir: "ltr" },
-  { photo: "truck-man", originalPhoto: "/assets/images/price-original/5483fb1f08a926e6e68827a47af2314be795458f.png", logo: "truck-man", logoSize: 20, titleDir: "ltr" },
-];
+const truckAssets: Record<TruckId, VehicleAsset> = {
+  daf: { photo: "truck-daf", logo: "truck-daf", logoSize: 24, titleDir: "ltr" },
+  volvo: { photo: "truck-volvo", logo: "truck-volvo", logoSize: 20, titleDir: "ltr" },
+  renault: { photo: "truck-renault", logo: "truck-renault", logoSize: 20, titleDir: "ltr" },
+  scania: { photo: "truck-scania", logo: "truck-scania", logoSize: 20, titleDir: "ltr" },
+  man: { photo: "truck-man", originalPhoto: "/assets/images/price-original/5483fb1f08a926e6e68827a47af2314be795458f.png", logo: "truck-man", logoSize: 20, titleDir: "ltr" },
+};
 
-const cars: readonly Vehicle[] = messages.home.priceBoard.cars.map((content, index) => ({ ...content, ...carAssets[index] }));
-const trucks: readonly Vehicle[] = messages.home.priceBoard.trucks.map((content, index) => ({ ...content, ...truckAssets[index] }));
+const cars: readonly Vehicle[] = messages.home.priceBoard.cars.map((content) => ({ ...content, ...carAssets[content.id] }));
+const trucks: readonly Vehicle[] = messages.home.priceBoard.trucks.map((content) => ({ ...content, ...truckAssets[content.id] }));
 
 function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
   return (
@@ -78,7 +81,7 @@ function VehicleRow({ kind, items }: { kind: "cars" | "trucks"; items: readonly 
   return (
     <div className="listing-row">
       <div className="vehicle-list">
-        {items.map((vehicle) => <VehicleCard vehicle={vehicle} key={vehicle.photo} />)}
+        {items.map((vehicle) => <VehicleCard vehicle={vehicle} key={vehicle.id} />)}
       </div>
       <PromoCard kind={kind} />
       <a className="listing-row__next" href="#consultation" aria-label={kind === "cars" ? messages.home.priceBoard.viewCarsLabel : messages.home.priceBoard.viewTrucksLabel}>

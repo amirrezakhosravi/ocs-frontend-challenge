@@ -1,13 +1,16 @@
 import Image from "next/image";
 import { messages } from "@/i18n";
 
-const articleAssets = [
-  { image: "article-mercedes-trucks.png", imageClass: "article-card__photo--trucks" },
-  { image: "article-cargo-ship.jpg" },
-  { image: "article-porsche.png" },
-] as const;
+type ArticleId = (typeof messages.home.articles.cards)[number]["id"];
+type ArticleAsset = { image: string; imageClass?: string };
 
-const articles = messages.home.articles.cards.map((content, index) => ({ ...content, ...articleAssets[index] }));
+const articleAssets: Record<ArticleId, ArticleAsset> = {
+  actros: { image: "article-mercedes-trucks.png", imageClass: "article-card__photo--trucks" },
+  clearance: { image: "article-cargo-ship.jpg" },
+  porsche: { image: "article-porsche.png" },
+};
+
+const articles = messages.home.articles.cards.map((content) => ({ ...content, ...articleAssets[content.id] }));
 
 const iconRoot = "/assets/icons/articles";
 
@@ -32,10 +35,10 @@ export function Articles() {
         </header>
         <div className="article-grid">
           {articles.map((article) => (
-            <article className="article-card" key={article.title}>
+            <article className="article-card" key={article.id}>
               <div className="article-card__image">
                 <Image
-                  className={"imageClass" in article ? article.imageClass : ""}
+                  className={article.imageClass ?? ""}
                   src={`/assets/images/${article.image}`}
                   alt={article.alt}
                   fill
