@@ -28,7 +28,7 @@ const slides = [
     image: "/assets/images/hero-slides/trucks-mercedes.png",
     imageAlt: "دو کشنده سفید مرسدس بنز در جاده",
     eyebrow: "کشنده‌های وارداتی از اروپا و ترکیه",
-    title: "ثبت سفارش یا اسقاط،\nترخیص و پلاک",
+    title: "ثبت سفارش یا اسقاط، ترخیص و پلاک",
     tags: ["خرید", "سفارش خاص", "حمل و نقل", "ترانزیت"],
     description: "کشنده‌های موجود با وضعیت گمرکی و قیمت یورو، یا سفارش کشنده خاص با مشخصات دلخواه",
   },
@@ -123,7 +123,7 @@ export function HeroSlider() {
               onKeyDown={(event) => selectWithKeyboard(event, index)}
               className={active === index ? "is-active" : ""}
               key={tab}
-            >{tab}</button>
+            ><span className="hero__tab-label">{tab}</span></button>
           ))}
         </div>
       </div>
