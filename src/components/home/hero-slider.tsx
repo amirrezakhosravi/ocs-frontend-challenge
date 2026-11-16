@@ -21,17 +21,23 @@ const slideDuration = 5000;
 export function HeroSlider() {
   // The Home reference displays the second variant first.
   const [active, setActive] = useState<SlideId>("cars");
-  const [paused, setPaused] = useState(false);
+  const [cycle, setCycle] = useState(0);
   const slide = slides.find(({ id }) => id === active) ?? slides[0];
 
   useEffect(() => {
-    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = window.setTimeout(() => setActive((current) => {
-      const currentIndex = slides.findIndex(({ id }) => id === current);
-      return slides[(currentIndex + 1) % slides.length].id;
-    }), slideDuration);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setTimeout(() => {
+      const currentIndex = slides.findIndex(({ id }) => id === active);
+      setActive(slides[(currentIndex + 1) % slides.length].id);
+      setCycle((currentCycle) => currentCycle + 1);
+    }, slideDuration);
     return () => window.clearTimeout(timer);
-  }, [active, paused]);
+  }, [active, cycle]);
+
+  function selectSlide(id: SlideId) {
+    setActive(id);
+    setCycle((current) => current + 1);
+  }
 
   function selectWithKeyboard(event: KeyboardEvent<HTMLButtonElement>, id: SlideId) {
     const index = slides.findIndex((slideItem) => slideItem.id === id);
@@ -42,21 +48,12 @@ export function HeroSlider() {
       : -1;
     if (next === -1) return;
     event.preventDefault();
-    setActive(slides[next].id);
+    selectSlide(slides[next].id);
     event.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>("button")[next]?.focus();
   }
 
   return (
-    <div
-      className="hero__inner wrap"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setPaused(false);
-      }}
-      data-paused={paused}
-    >
+    <div className="hero__inner wrap">
       <div className="hero__visual" aria-live="off">
         {slides.map((item) => (
           <Image
@@ -73,7 +70,7 @@ export function HeroSlider() {
         ))}
       </div>
       <div className={`hero__copy${active === "cars" ? "" : " hero__copy--variant"}${active === "customs" ? " hero__copy--customs" : ""}`}>
-        <div className="hero__content hero__content--animated" id="hero-slide-panel" role="tabpanel" aria-labelledby={`hero-tab-${active}`} key={active}>
+        <div className="hero__content hero__content--animated" id="hero-slide-panel" role="tabpanel" aria-labelledby={`hero-tab-${active}`} key={`${active}-${cycle}`}>
           <div className="hero__heading">
             <p className="eyebrow">{slide.eyebrow}</p>
             <span className="hero__scribble" aria-hidden="true" />
@@ -96,11 +93,11 @@ export function HeroSlider() {
               aria-controls="hero-slide-panel"
               aria-selected={active === id}
               tabIndex={active === id ? 0 : -1}
-              onClick={() => setActive(id)}
+              onClick={() => selectSlide(id)}
               onKeyDown={(event) => selectWithKeyboard(event, id)}
               className={active === id ? "is-active" : ""}
               key={id}
-            ><span className="hero__tab-label">{tab}</span></button>
+            ><span className="hero__tab-label" key={active === id ? `${id}-${cycle}` : id}>{tab}</span></button>
           ))}
         </div>
       </div>
