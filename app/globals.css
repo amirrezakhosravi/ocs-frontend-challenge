@@ -1865,7 +1865,7 @@ img {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 38px;
+  gap: 16px;
   direction: ltr;
   color: #f6f7f9;
 }
@@ -1880,20 +1880,11 @@ img {
   direction: ltr;
   white-space: nowrap;
 }
-.contact-details > * + *::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: -22px;
+.contact-details__divider {
   width: 6px;
   height: 28px;
-  background: linear-gradient(
-    135deg,
-    transparent 42%,
-    #526077 43%,
-    #526077 57%,
-    transparent 58%
-  );
+  max-width: none;
+  flex: 0 0 6px;
 }
 .contact-details__address {
   width: 283px;
@@ -2261,7 +2252,7 @@ img {
     justify-content: flex-end;
     gap: 18px;
   }
-  .contact-details > * + *::before {
+  .contact-details__divider {
     display: none;
   }
   .contact-details > a,

@@ -51,8 +51,8 @@ export function SiteFooter() {
           <div className="footer-nav__links">
             {footerLinks.map(([label, href], index) => (
               <a href={href} key={label}>
-                {label}
                 {index === 0 && <FooterIcon file="I1-3744-2176-22607.svg" />}
+                {label}
               </a>
             ))}
           </div>
@@ -68,10 +68,12 @@ export function SiteFooter() {
               <span className="contact-details__value"><FooterIcon file="I1-3744-2176-22616.svg" />تهران • جردن • ناهید غربی • گروه اسولی</span>
               <small>آدرس</small>
             </p>
+            <Image className="contact-details__divider" src={`${footerAsset}contact-divider.svg`} width={6} height={28} alt="" aria-hidden="true" unoptimized />
             <a className="contact-details__phone" href="tel:+98214454567">
               <span className="contact-details__value"><FooterIcon file="I1-3744-2176-22622.svg" />۰۲۱- ۴۴۵ ۴۵۶۷</span>
               <small>تلفن تماس</small>
             </a>
+            <Image className="contact-details__divider" src={`${footerAsset}contact-divider.svg`} width={6} height={28} alt="" aria-hidden="true" unoptimized />
             <a className="contact-details__email" href="mailto:info@osoulicustoms.com">
               <span className="contact-details__value"><FooterIcon file="I1-3744-2176-22628.svg" />info@osoulicustoms.com</span>
               <small>پست الکترونیک</small>
