@@ -42,8 +42,8 @@ export function Articles() {
                   src={`/assets/images/${article.image}`}
                   alt={article.alt}
                   fill
-                  unoptimized
                   sizes="(max-width: 700px) calc(100vw - 64px), 379px"
+                  quality={85}
                 />
                 <span>{article.tag}</span>
               </div>

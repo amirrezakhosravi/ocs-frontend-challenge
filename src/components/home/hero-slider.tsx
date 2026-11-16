@@ -66,8 +66,8 @@ export function HeroSlider() {
             aria-hidden={active !== item.id}
             fill
             sizes="(max-width: 700px) 100vw, 762px"
+            quality={85}
             priority={item.id === "cars"}
-            unoptimized
             key={item.image}
           />
         ))}

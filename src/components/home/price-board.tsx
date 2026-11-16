@@ -51,7 +51,7 @@ function VehicleCard({ vehicle }: { vehicle: Vehicle }) {
         </div>
       </div>
       <div className={`vehicle-card__photo${vehicle.originalPhoto ? ` vehicle-card__photo--exact vehicle-card__photo--${vehicle.photo}` : ""}`}>
-        <Image src={vehicle.originalPhoto ?? `/assets/images/price-photo-${vehicle.photo}.png`} alt={vehicle.name} fill sizes="216px" unoptimized />
+        <Image src={vehicle.originalPhoto ?? `/assets/images/price-photo-${vehicle.photo}.png`} alt={vehicle.name} fill sizes="216px" quality={85} />
         <Image className="vehicle-card__logo" src={`/assets/icons/price-logo-${vehicle.logo}.svg`} alt="" aria-hidden="true" width={vehicle.logoSize} height={vehicle.logoSize} />
         <div className="vehicle-card__caption">
           {vehicle.details.map((detail) => <span key={detail}>{detail}</span>)}
@@ -72,7 +72,7 @@ function PromoCard({ kind }: { kind: "cars" | "trucks" }) {
       <small>{content.subtitle}</small>
       <Image className="price-promo__word" src={`/assets/icons/price-promo-${isCar ? "cars" : "tractor"}-word.svg`} alt="" aria-hidden="true" width={isCar ? 110 : 150} height={35} />
       <Image className="price-promo__stripes" src={`/assets/icons/price-promo-${type}-stripes.svg`} alt="" aria-hidden="true" width={110} height={45} />
-      <Image className="price-promo__image" src={`/assets/images/price-promo-${type}.png`} alt="" aria-hidden="true" width={isCar ? 164 : 194} height={isCar ? 123 : 129} unoptimized />
+      <Image className="price-promo__image" src={`/assets/images/price-promo-${type}.png`} alt="" aria-hidden="true" width={isCar ? 164 : 194} height={isCar ? 123 : 129} />
     </a>
   );
 }

@@ -33,7 +33,7 @@ export function Hero() {
         {messages.home.hero.shortcuts.map(({ id, label }) => (
           <a href="#services" className="shortcut" key={id}>
             <span className="shortcut__image">
-              <Image src={`/assets/images/${storyImages[id]}`} alt="" fill sizes="80px" unoptimized />
+              <Image src={`/assets/images/${storyImages[id]}`} alt="" fill sizes="80px" />
             </span>
             <span>{label}</span>
           </a>

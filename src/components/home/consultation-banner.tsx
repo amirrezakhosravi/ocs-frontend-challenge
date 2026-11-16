@@ -10,7 +10,7 @@ export function ConsultationBanner() {
         width={2720}
         height={1520}
         sizes="(max-width: 700px) calc(100vw - 32px), 574px"
-        unoptimized
+        quality={85}
       />
       <div className="consultation__panel">
         <h2 id="consultation-title">{messages.home.consultation.title}</h2>

@@ -29,7 +29,7 @@ export function Services() {
             <article className="service-card" key={service.id}>
               <span className="service-card__english" dir="ltr" aria-hidden="true">{service.english}</span>
               <div className="service-card__art">
-                <Image src={`/assets/images/${service.photo}`} alt={service.alt} fill sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1050px) 50vw, 411px" />
+                <Image src={`/assets/images/${service.photo}`} alt={service.alt} fill sizes="(max-width: 700px) calc(100vw - 32px), (max-width: 1050px) 50vw, 411px" quality={85} />
               </div>
               <div className="service-card__body">
                 <h3>{service.title}</h3>
