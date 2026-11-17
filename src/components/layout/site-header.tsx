@@ -6,7 +6,7 @@ export function SiteHeader() {
   return (
     <header className="site-header" id="top">
       <nav className="topbar wrap" aria-label={messages.layout.header.navigationLabel}>
-        <svg className="topbar__edge" viewBox="0 0 20 64" aria-hidden="true" focusable="false">
+        <svg className="topbar__edge" viewBox="0 0 20 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M20 64V0H14.693C7.102 0 1.419 6.9592 2.935 14.397L11.658 57.187C12.466 61.1518 15.954 64 20 64Z" fill="white" />
         </svg>
         <div className="topbar__inner">
@@ -28,7 +28,7 @@ export function SiteHeader() {
             <BrandLogo />
           </div>
         </div>
-        <svg className="topbar__edge" viewBox="0 0 20 64" aria-hidden="true" focusable="false">
+        <svg className="topbar__edge" viewBox="0 0 20 64" preserveAspectRatio="none" aria-hidden="true" focusable="false">
           <path d="M0 0V64H5.31C12.9 64 18.58 57.0408 17.07 49.603L8.34 6.813C7.53 2.848 4.05 0 0 0Z" fill="white" />
         </svg>
       </nav>
