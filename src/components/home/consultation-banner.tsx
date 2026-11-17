@@ -15,7 +15,7 @@ export function ConsultationBanner() {
         </defs>
       </svg>
       <Image
-        src="/assets/images/consultation-handshake.png"
+        src="/assets/images/consultation-handshake.webp"
         alt={messages.home.consultation.imageAlt}
         width={2720}
         height={1520}

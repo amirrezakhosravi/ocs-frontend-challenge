@@ -24,7 +24,7 @@ const carAssets: Record<CarId, VehicleAsset> = {
   mg5: { photo: "car-mg", logo: "car-mg", logoSize: 20 },
   camry: { photo: "car-camry", logo: "car-camry", logoSize: 20 },
   a250: { photo: "car-mercedes", logo: "car-mercedes", logoSize: 20 },
-  outlander: { photo: "car-mitsubishi", originalPhoto: "/assets/images/price-original/9c7bc32253bb8d4e3ffb458145d5ee73f8e60ca5.png", logo: "car-mitsubishi", logoSize: 20 },
+  outlander: { photo: "car-mitsubishi", originalPhoto: "/assets/images/price-original/9c7bc32253bb8d4e3ffb458145d5ee73f8e60ca5.webp", logo: "car-mitsubishi", logoSize: 20 },
 };
 
 const truckAssets: Record<TruckId, VehicleAsset> = {
@@ -32,7 +32,7 @@ const truckAssets: Record<TruckId, VehicleAsset> = {
   volvo: { photo: "truck-volvo", logo: "truck-volvo", logoSize: 20, titleDir: "ltr" },
   renault: { photo: "truck-renault", logo: "truck-renault", logoSize: 20, titleDir: "ltr" },
   scania: { photo: "truck-scania", logo: "truck-scania", logoSize: 20, titleDir: "ltr" },
-  man: { photo: "truck-man", originalPhoto: "/assets/images/price-original/5483fb1f08a926e6e68827a47af2314be795458f.png", logo: "truck-man", logoSize: 20, titleDir: "ltr" },
+  man: { photo: "truck-man", originalPhoto: "/assets/images/price-original/5483fb1f08a926e6e68827a47af2314be795458f.webp", logo: "truck-man", logoSize: 20, titleDir: "ltr" },
 };
 
 const cars: readonly Vehicle[] = messages.home.priceBoard.cars.map((content) => ({ ...content, ...carAssets[content.id] }));

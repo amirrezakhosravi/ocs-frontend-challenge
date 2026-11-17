@@ -8,9 +8,9 @@ type ArticleId = (typeof messages.home.articles.cards)[number]["id"];
 type ArticleAsset = { image: string; imageClass?: string };
 
 const articleAssets: Record<ArticleId, ArticleAsset> = {
-  actros: { image: "article-mercedes-trucks.png", imageClass: "article-card__photo--trucks" },
-  clearance: { image: "article-cargo-ship.jpg" },
-  porsche: { image: "article-porsche.png" },
+  actros: { image: "article-mercedes-trucks.webp", imageClass: "article-card__photo--trucks" },
+  clearance: { image: "article-cargo-ship.webp" },
+  porsche: { image: "article-porsche.webp" },
 };
 
 const articles = messages.home.articles.cards.map((content) => ({ ...content, ...articleAssets[content.id] }));

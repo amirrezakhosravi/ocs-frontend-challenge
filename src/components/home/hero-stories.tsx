@@ -9,7 +9,7 @@ type ShortcutId = Shortcut["id"];
 type Motion = "next" | "previous" | null;
 
 const storyImages: Record<ShortcutId, string> = {
-  cars: "shortcut-car-import.png",
+  cars: "shortcut-car-import.webp",
   trucks: "shortcut-truck-transport.jpg",
   inspection: "shortcut-inspection.jpg",
   loading: "shortcut-loading.jpg",

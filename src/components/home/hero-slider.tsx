@@ -8,10 +8,10 @@ import { messages } from "@/i18n";
 type SlideId = (typeof messages.home.hero.slides)[number]["id"];
 
 const slideImages: Record<SlideId, string> = {
-  customs: "/assets/images/hero-slides/customs-port.jpg",
+  customs: "/assets/images/hero-slides/customs-port.webp",
   cars: "/assets/images/hero-mercedes-g-class.jpg",
-  trucks: "/assets/images/hero-slides/trucks-mercedes.png",
-  shipping: "/assets/images/hero-slides/international-shipping.jpg",
+  trucks: "/assets/images/hero-slides/trucks-mercedes.webp",
+  shipping: "/assets/images/hero-slides/international-shipping.webp",
 };
 
 const slides = messages.home.hero.slides.map((content) => ({ ...content, image: slideImages[content.id] }));
