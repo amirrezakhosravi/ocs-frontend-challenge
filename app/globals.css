@@ -2149,6 +2149,9 @@ img {
     top: 81px;
     left: 8px;
   }
+  .currency-ticker {
+    margin-top: 8px;
+  }
   .consultation {
     height: auto;
     aspect-ratio: 1280 / 255.099899;
