@@ -45,7 +45,7 @@ export function HeroStories() {
 
   useEffect(() => {
     if (motion || paused) return;
-    if (!window.matchMedia("(max-width: 700px)").matches) return;
+    if (!window.matchMedia("(max-width: 850px)").matches) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const timer = window.setTimeout(() => setMotion("next"), 4000);
