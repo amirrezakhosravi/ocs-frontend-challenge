@@ -1,0 +1,8 @@
+.indicator {
+  --currency-width: 33px;
+  width: var(--currency-width);
+  aspect-ratio: 33 / 15;
+  display: inline-block;
+  flex: 0 0 auto;
+  background: url("/assets/icons/basic-components/10-5469.svg") center / contain no-repeat;
+}

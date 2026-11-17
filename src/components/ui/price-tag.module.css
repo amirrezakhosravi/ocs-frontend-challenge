@@ -1,0 +1,19 @@
+.priceTag {
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: #3a4352;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+}
+
+.priceTag[data-size="md"] {
+  height: 26px;
+  font-size: 16px;
+  line-height: 26px;
+}

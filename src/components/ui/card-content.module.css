@@ -1,0 +1,25 @@
+.cardContent {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  color: #64748b;
+}
+
+.row { min-width: 0; display: flex; align-items: stretch; }
+.surface { min-width: 0; flex: 1 1 auto; padding: 0; background: #eceef2; border-radius: 12px; }
+.content { min-height: 167px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #ffffff; font-size: 12px; line-height: 20px; letter-spacing: -0.014em; }
+.wedge { display: block; flex: 0 0 auto; max-width: none; }
+.left, .right { width: 20px; align-self: stretch; object-fit: fill; }
+.left { margin-right: -1px; transform: scaleX(-1); }
+.right { margin-left: -1px; }
+.top, .bottom { width: 100%; height: 20px; object-fit: fill; }
+.top { margin-bottom: -1px; transform: scaleY(-1); }
+.bottom { margin-top: -1px; }
+
+.cardContent[data-angle="none"] .surface { padding: 0; }
+.cardContent[data-angle="topHorizontal"] .surface { border-radius: 0 0 12px 12px; }
+.cardContent[data-angle="bottomHorizontal"] .surface { border-radius: 12px 12px 0 0; }
+.cardContent[data-angle="bothHorizontal"] .surface { border-radius: 0; }
+.cardContent[data-angle="leftVertical"] .surface { border-radius: 0 12px 12px 0; }
+.cardContent[data-angle="rightVertical"] .surface { border-radius: 12px 0 0 12px; }
+.cardContent[data-angle="bothVertical"] .surface { border-radius: 0; }
