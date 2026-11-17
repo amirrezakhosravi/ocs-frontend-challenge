@@ -1,0 +1,157 @@
+/* header: extracted from app/globals.css; keep component breakpoints co-located. */
+/* Floating header and shortcuts */
+.site-header {
+  height: 112px;
+  padding-top: 24px;
+  position: relative;
+  z-index: 2;
+}
+.topbar {
+  height: 64px;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 20px;
+  direction: ltr;
+  filter: drop-shadow(0 10px 12.75px rgba(15, 23, 42, 0.1))
+    drop-shadow(0 4px 5.1px rgba(15, 23, 42, 0.05));
+}
+.topbar__edge {
+  display: block;
+  width: 20px;
+  height: 64px;
+}
+.topbar__inner {
+  height: 64px;
+  padding: 16px;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  direction: ltr;
+  line-height: 0;
+}
+.brand-logo__image {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+}
+.topbar__actions,
+.topbar__brand-menu {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  direction: ltr;
+}
+.topbar__home,
+.topbar__consult,
+.login-link {
+  display: inline-flex;
+  direction: rtl;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+  font-weight: 500;
+}
+.topbar__home,
+.topbar__consult {
+  height: 22px;
+}
+.topbar__home {
+  color: #343a46;
+}
+.topbar__consult {
+  width: 62px;
+  flex: 0 0 62px;
+  justify-content: center;
+  color: #016596;
+}
+.topbar__home img,
+.topbar__consult img,
+.login-link img {
+  flex: 0 0 16px;
+}
+.login-link {
+  width: 121px;
+  flex: 0 0 121px;
+  height: 32px;
+  padding: 0 12px;
+  justify-content: center;
+  border: 0.5px solid #d5dae2;
+  border-radius: 6px;
+  color: #3a4352;
+  letter-spacing: -0.024em;
+}
+@media (max-width: 700px) {
+  .site-header {
+    height: 100px;
+    padding-top: 14px;
+    overflow: hidden;
+  }
+  .topbar {
+    width: calc(100% - 32px);
+    height: 58px;
+    grid-template-columns: 12px minmax(0, 1fr) 12px;
+  }
+  .topbar__edge {
+    width: 12px;
+    height: 58px;
+  }
+  .topbar__inner {
+    height: 58px;
+    padding: 0 10px;
+  }
+  .brand-logo__image {
+    width: 83px;
+  }
+  .brand-logo--footer .brand-logo__image {
+    width: 130px;
+  }
+  .topbar__actions {
+    gap: 14px;
+  }
+  .topbar__home {
+    display: none;
+  }
+  .topbar__consult {
+    font-size: 12px;
+  }
+  .login-link {
+    font-size: 10px;
+    padding: 0 8px;
+  }
+}
+@media (max-width: 360px) {
+  .topbar__inner {
+    padding-inline: 8px;
+    gap: 4px;
+  }
+  .topbar__actions {
+    gap: 5px;
+  }
+  .login-link {
+    width: 100px;
+    flex-basis: 100px;
+    padding-inline: 6px;
+    font-size: 9px;
+  }
+  .topbar__consult {
+    width: 54px;
+    flex-basis: 54px;
+    font-size: 11px;
+  }
+  .topbar__brand-menu {
+    width: 83px;
+    flex: 0 0 83px;
+  }
+  .brand-logo__image {
+    width: 83px;
+    max-width: none;
+  }
+}

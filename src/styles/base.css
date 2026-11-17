@@ -1,0 +1,138 @@
+/* base: extracted from app/globals.css; keep component breakpoints co-located. */
+:root {
+  --blue: var(--color-primary);
+  --blue-deep: var(--color-primary-deep);
+  --blue-bright: var(--color-primary-bright);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --pale-blue: var(--color-primary-soft);
+  --card-gray: var(--color-neutral-100);
+  --gold: var(--color-saffron);
+  --footer: var(--color-neutral-950);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input {
+  font: inherit;
+}
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #35bdf3;
+  outline-offset: 3px;
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+.wrap {
+  width: min(1280px, calc(100% - 48px));
+  margin-inline: auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.chevron {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.chevron--right {
+  transform: rotate(180deg);
+}
+.icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+.story-clip-defs,
+.consultation-clip-defs {
+  position: absolute;
+  pointer-events: none;
+}
+.section-heading h2 {
+  margin: 0;
+  color: var(--blue);
+  font-size: 21px;
+  line-height: 1.35;
+  font-weight: 700;
+}
+.section-heading p {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.section-heading--center {
+  text-align: center;
+}
+.gold-dash {
+  display: block;
+  width: 23px;
+  height: 4px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #ffcf36, #e8a500);
+}
+.section-heading--center .gold-dash {
+  margin: 7px auto 0;
+}
+.section-heading--right {
+  text-align: right;
+}
+.section-heading--right .gold-dash {
+  margin: 6px 0 0 auto;
+}
+.section-heading--right p {
+  margin-top: 8px;
+}
+@media (max-width: 1050px) {
+  .wrap {
+    width: min(100% - 40px, 900px);
+  }
+}
+@media (max-width: 700px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .section-heading h2 {
+    font-size: 19px;
+  }
+  .section-heading p {
+    font-size: 11px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -1,0 +1,204 @@
+/* currency-ticker: extracted from app/globals.css; keep component breakpoints co-located. */
+/* Exchange-rate strip */
+.currency-ticker {
+  position: relative;
+  width: 100%;
+  height: 100px;
+  margin-top: 0;
+  color: #dff3ff;
+  overflow: hidden;
+}
+.currency-ticker::before,
+.currency-ticker::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  width: 100%;
+  height: 32px;
+  background: #074e73;
+  pointer-events: none;
+}
+.currency-ticker::before {
+  top: 0;
+  clip-path: polygon(0 65.234%, 100% 0, 100% 100%, 0 100%);
+}
+.currency-ticker::after {
+  bottom: 0;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 34.766%);
+}
+.currency-ticker__bar {
+  position: absolute;
+  z-index: 1;
+  top: 31px;
+  left: 0;
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  direction: ltr;
+  background: #074e73;
+}
+.currency-ticker__rates {
+  min-width: 0;
+  height: 38px;
+  flex: 1 1 auto;
+  direction: ltr;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.currency-ticker__track {
+  width: max-content;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  will-change: transform;
+  animation: currency-ticker-scroll 42s linear infinite;
+}
+.currency-ticker__group {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+.currency-ticker__item-wrap {
+  height: 38px;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+.currency-ticker__item {
+  height: 38px;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+}
+.currency-ticker__price {
+  height: 22px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  direction: ltr;
+  color: #f0a510;
+}
+.currency-ticker__price img {
+  width: 22px;
+  height: 10px;
+  flex: 0 0 22px;
+  max-width: none;
+}
+.currency-ticker__price b {
+  font: inherit;
+  color: inherit;
+}
+.currency-ticker__currency {
+  height: 22px;
+  color: #dff3ff;
+  direction: rtl;
+}
+.currency-ticker__divider {
+  width: 6px;
+  height: 28px;
+  flex: 0 0 6px;
+  max-width: none;
+}
+.currency-ticker__action {
+  position: relative;
+  z-index: 2;
+  width: 140px;
+  height: 38px;
+  flex: 0 0 140px;
+  padding-right: 24px;
+}
+.currency-ticker__blur {
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  left: -37px;
+  width: 74px;
+  height: 38px;
+  background: #05314c;
+  filter: blur(20.64px);
+  pointer-events: none;
+}
+.currency-ticker__button {
+  position: relative;
+  z-index: 1;
+  width: 116px;
+  height: 38px;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  direction: ltr;
+  border-radius: 8px;
+  background: #f0a510;
+  color: #8f4511;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.currency-ticker__button img {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  max-width: none;
+}
+@keyframes currency-ticker-scroll {
+  to {
+    transform: translate3d(-25%, 0, 0);
+  }
+}
+.currency-ticker:hover .currency-ticker__track,
+.currency-ticker:focus-within .currency-ticker__track {
+  animation-play-state: paused;
+}
+@media (max-width: 1350px) {
+  .currency-ticker {
+    margin-top: 8px;
+  }
+}
+@media (max-width: 1050px) {
+  .currency-ticker {
+    height: 96px;
+    margin-top: 8px;
+  }
+  .currency-ticker__bar {
+    top: 29px;
+  }
+}
+@media (max-width: 700px) {
+  .currency-ticker {
+    height: 80px;
+    margin-top: 15px;
+  }
+  .currency-ticker::before,
+  .currency-ticker::after {
+    height: 24px;
+  }
+  .currency-ticker__bar {
+    top: 21px;
+  }
+  .currency-ticker__action {
+    width: 128px;
+    flex-basis: 128px;
+    padding-right: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .currency-ticker__track {
+    animation: none;
+  }
+}

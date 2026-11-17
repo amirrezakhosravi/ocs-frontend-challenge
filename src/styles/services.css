@@ -1,0 +1,242 @@
+/* services: extracted from app/globals.css; keep component breakpoints co-located. */
+/* Services */
+.services {
+  height: 1149px;
+  margin-top: -80px;
+  padding-top: 48px;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  border-radius: 0;
+  filter: drop-shadow(0 -5px 5.16px rgba(0, 0, 0, 0.08));
+}
+.services::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 32px;
+  background: #fff;
+  border-radius: 0 12px 0 0;
+  clip-path: polygon(0 8px, 100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 -5px 10.2px rgba(0, 0, 0, 0.08));
+  pointer-events: none;
+}
+.services::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: #fff;
+  pointer-events: none;
+}
+.services > .wrap {
+  position: relative;
+  z-index: 2;
+}
+.services .section-heading {
+  height: 74px;
+}
+.services .section-heading h2 {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.014em;
+}
+.services .section-heading .gold-dash {
+  width: 24px;
+  height: 4px;
+  margin-top: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(240, 165, 16, 0) 0%, #f0a510 100%);
+}
+.services .section-heading p {
+  margin-top: 4px;
+  font-size: 16px;
+  line-height: 26px;
+  letter-spacing: -0.014em;
+}
+.service-grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: 445.9px;
+  gap: 24px;
+  direction: rtl;
+}
+.service-card {
+  position: relative;
+  min-width: 0;
+  height: 445.9px;
+  text-align: center;
+}
+.service-card__english {
+  position: absolute;
+  top: 12px;
+  inset-inline: 0;
+  height: 72px;
+  background: linear-gradient(180deg, #b1bac8, #f6f7f9 80%);
+  background-clip: text;
+  color: transparent;
+  font: 500 54px/72px var(--font-brand);
+  letter-spacing: -0.014em;
+  white-space: nowrap;
+}
+.service-card__art {
+  position: absolute;
+  z-index: 1;
+  top: 45px;
+  left: 0;
+  right: 0;
+  height: 231.89px;
+}
+.service-card__art img {
+  object-fit: fill;
+}
+.service-card__body {
+  position: absolute;
+  top: 236.89px;
+  left: 0;
+  right: 0;
+  height: 209px;
+  color: #343a46;
+}
+.service-card__body::before,
+.service-card__body::after {
+  content: "";
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+.service-card__body::before {
+  top: 0;
+  height: 180px;
+  border-radius: 12px 12px 0 0;
+  background: #eceef2;
+}
+.service-card__body::after {
+  top: 177px;
+  height: 32px;
+  background: url("/assets/icons/service-card-bottom.svg") center top / 100%
+    100% no-repeat;
+}
+.service-card__body h3,
+.service-card__body p,
+.service-card__body a {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  right: 24px;
+  margin: 0;
+}
+.service-card__body h3 {
+  top: 32px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 36px;
+  letter-spacing: -0.014em;
+}
+.service-card__body p {
+  top: 80px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+}
+.service-card__body a {
+  top: 140px;
+  width: max-content;
+  height: 22px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 22px;
+  letter-spacing: -0.014em;
+}
+.service-card__body a img {
+  flex: 0 0 16px;
+}
+@media (max-width: 1050px) {
+  .services {
+    height: auto;
+    padding-bottom: 65px;
+  }
+  .service-grid {
+    --service-slope-height: max(
+      32px,
+      calc(((min(100vw - 40px, 900px) - 24px) / 2) * 0.077921)
+    );
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: calc(413.9px + var(--service-slope-height));
+  }
+  .service-card {
+    height: calc(413.9px + var(--service-slope-height));
+  }
+  .service-card__body {
+    height: calc(177px + var(--service-slope-height));
+  }
+  .service-card__body::after {
+    height: var(--service-slope-height);
+  }
+  .service-card__english {
+    font-size: clamp(38px, 5vw, 54px);
+  }
+}
+@media (max-width: 700px) {
+  .services {
+    margin-top: 0;
+    padding-top: 32px;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 45px;
+  }
+  .service-grid {
+    --service-slope-height: max(
+      32px,
+      calc((100vw - 32px) * 0.077921)
+    );
+    margin-top: 28px;
+    grid-template-columns: 1fr;
+    grid-auto-rows: calc(382px + var(--service-slope-height));
+    gap: 22px;
+  }
+  .service-card {
+    height: calc(382px + var(--service-slope-height));
+  }
+  .service-card__english {
+    font-size: 45px;
+    line-height: 64px;
+  }
+  .service-card__art {
+    top: 43px;
+    height: auto;
+    aspect-ratio: 410.667 / 231.89;
+  }
+  .service-card__body {
+    top: 205px;
+    height: calc(177px + var(--service-slope-height));
+  }
+  .service-card__body::after {
+    height: var(--service-slope-height);
+  }
+  .service-card__body h3 {
+    font-size: 20px;
+  }
+  .service-card__body p {
+    font-size: 12px;
+    line-height: 20px;
+  }
+}

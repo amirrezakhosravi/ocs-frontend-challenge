@@ -1,0 +1,240 @@
+/* Consultation banner and its responsive rules. */
+.consultation {
+  position: relative;
+  z-index: 2;
+  height: 255.099899px;
+  margin-top: 40px;
+  direction: ltr;
+}
+.consultation > img {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  width: 574px;
+  height: 255.099899px;
+  max-width: none;
+  object-fit: cover;
+  clip-path: url("#consultation-image-shape");
+}
+.consultation__panel {
+  position: absolute;
+  z-index: 1;
+  top: 21.54995px;
+  left: 534px;
+  width: 746px;
+  height: 212px;
+  overflow: hidden;
+  background: #016596;
+  color: #f6f7f9;
+  clip-path: url("#consultation-panel-shape");
+  direction: rtl;
+  text-align: right;
+}
+.consultation__panel h2 {
+  position: absolute;
+  top: 32px;
+  right: 52px;
+  width: 642px;
+  height: 48px;
+  margin: 0;
+  overflow: hidden;
+  color: #f6f7f9;
+  font-size: 36px;
+  font-weight: 500;
+  line-height: 48px;
+  white-space: nowrap;
+}
+.consultation__panel p {
+  position: absolute;
+  top: 88px;
+  right: 52px;
+  width: 642px;
+  height: 20px;
+  margin: 0;
+  overflow: hidden;
+  color: #b1bac8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+}
+.consultation__panel a {
+  position: absolute;
+  top: 132px;
+  right: 52px;
+  width: 130px;
+  height: 48px;
+  padding: 0 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  direction: ltr;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fff;
+  color: #3a4352;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 28px;
+  white-space: nowrap;
+}
+.consultation__panel a img {
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  max-width: none;
+}
+@media (max-width: 1350px) {
+  .consultation {
+    height: auto;
+    aspect-ratio: 1280 / 255.099899;
+  }
+  .consultation > img {
+    width: 44.84375%;
+    height: 100%;
+    clip-path: url("#consultation-image-shape");
+  }
+  .consultation__panel {
+    top: 8.447%;
+    left: 41.71875%;
+    width: 58.28125%;
+    height: 83.105%;
+    clip-path: url("#consultation-panel-shape");
+  }
+  .consultation__panel h2 {
+    top: 15.094%;
+    right: 6.97%;
+    width: 86.06%;
+    height: auto;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.333;
+  }
+  .consultation__panel p {
+    top: 41.51%;
+    right: 6.97%;
+    width: 86.06%;
+    font-size: clamp(9px, 1.1vw, 12px);
+  }
+  .consultation__panel a {
+    top: 62.264%;
+    right: 6.97%;
+  }
+}
+@media (max-width: 1050px) {
+  .consultation {
+    height: auto;
+    margin-top: 40px;
+    aspect-ratio: 1280 / 255.099899;
+  }
+  .consultation > img {
+    width: 44.84375%;
+    height: 100%;
+    clip-path: url("#consultation-image-shape");
+  }
+  .consultation__panel {
+    top: 8.447%;
+    left: 41.71875%;
+    width: 58.28125%;
+    height: 83.105%;
+    padding: 0;
+    clip-path: url("#consultation-panel-shape");
+  }
+  .consultation__panel h2 {
+    top: 15.094%;
+    right: 6.97%;
+    width: 86.06%;
+    height: auto;
+    font-size: clamp(22px, 3vw, 36px);
+    line-height: 1.333;
+  }
+  .consultation__panel p {
+    top: 41.51%;
+    right: 6.97%;
+    width: 86.06%;
+    font-size: clamp(9px, 1.1vw, 12px);
+  }
+  .consultation__panel a {
+    top: 62.264%;
+    right: 6.97%;
+  }
+}
+@media (min-width: 851px) and (max-width: 1050px) {
+  .consultation {
+    height: 210px;
+    aspect-ratio: auto;
+  }
+  .consultation > img {
+    height: 210px;
+  }
+  .consultation__panel {
+    top: 17.739px;
+    height: 174.52px;
+  }
+}
+@media (max-width: 850px) {
+  .consultation {
+    height: 210px;
+    aspect-ratio: auto;
+  }
+  .consultation > img {
+    height: 210px;
+  }
+  .consultation__panel {
+    top: 17.739px;
+    height: 174.52px;
+  }
+}
+@media (max-width: 700px) {
+  .consultation {
+    height: calc((100vw - 32px) * 255.099899 / 574 + 190px);
+    margin-top: 35px;
+    aspect-ratio: auto;
+  }
+  .consultation > img {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 574 / 255.099899;
+    object-fit: cover;
+    clip-path: none;
+    border-radius: 12px 12px 0 0;
+  }
+  .consultation__panel {
+    position: absolute;
+    top: calc((100vw - 32px) * 255.099899 / 574);
+    bottom: auto;
+    left: 0;
+    width: 100%;
+    height: 190px;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    clip-path: none;
+    border-radius: 0 0 12px 12px;
+  }
+  .consultation__panel h2 {
+    top: 22px;
+    right: 22px;
+    width: calc(100% - 44px);
+    height: 38px;
+    font-size: clamp(18px, 6vw, 25px);
+    line-height: 1.5;
+  }
+  .consultation__panel p {
+    top: 68px;
+    right: 22px;
+    width: calc(100% - 44px);
+    height: 40px;
+    font-size: 11px;
+    line-height: 20px;
+    white-space: normal;
+  }
+  .consultation__panel a {
+    top: 126px;
+    right: 22px;
+  }
+}
