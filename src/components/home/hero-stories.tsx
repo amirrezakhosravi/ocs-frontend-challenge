@@ -29,7 +29,13 @@ function Story({ shortcut, clone = false }: { shortcut: Shortcut; clone?: boolea
       inert={clone || undefined}
     >
       <span className="shortcut__image">
-        <Image src={`/assets/images/${storyImages[shortcut.id]}`} alt="" fill sizes="80px" />
+        <Image
+          src={`/assets/images/${storyImages[shortcut.id]}`}
+          alt=""
+          fill
+          sizes="(max-width: 700px) 144px, 160px"
+          quality={85}
+        />
       </span>
       <span>{shortcut.label}</span>
     </a>
