@@ -1,7 +1,24 @@
-export { Button, type ButtonProps, type ButtonSize, type ButtonTone, type ButtonVariant, type ButtonIconPosition } from "./button";
-export { CardContent, type CardContentProps, type CardContentAngle } from "./card-content";
+export { BrandLogo } from "./brand-logo";
+export {
+  Button,
+  type ButtonIconPosition,
+  type ButtonProps,
+  type ButtonSize,
+  type ButtonTone,
+  type ButtonVariant,
+} from "./button";
+export { CardContent, type CardContentAngle, type CardContentProps } from "./card-content";
+export { Chevron } from "./chevron";
 export { CurrencyIndicator, type CurrencyIndicatorProps } from "./currency-indicator";
+export { Icon } from "./icon";
 export { InfoCircle } from "./info-circle";
 export { PhotoPlaceholder, type PhotoPlaceholderProps } from "./photo-placeholder";
 export { PriceTag, type PriceTagProps } from "./price-tag";
-export { Tag, type TagProps, type TagColor, type TagVariant, type TagSize, type TagIconPosition } from "./tag";
+export {
+  Tag,
+  type TagColor,
+  type TagIconPosition,
+  type TagProps,
+  type TagSize,
+  type TagVariant,
+} from "./tag";
