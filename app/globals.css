@@ -211,7 +211,8 @@ img {
   letter-spacing: -0.014em;
   white-space: nowrap;
 }
-.story-clip-defs {
+.story-clip-defs,
+.consultation-clip-defs {
   position: absolute;
   pointer-events: none;
 }
@@ -1631,10 +1632,7 @@ img {
   height: 255.099899px;
   max-width: none;
   object-fit: cover;
-  clip-path: polygon(2.1% 0, 100% 0, 97.9% 100%, 0 100%);
-  clip-path: path(
-    "M 24 0 H 562 Q 574 0 573.435 12 L 562.565 243.1 Q 562 255.1 550 255.1 H 12 Q 0 255.1 0.565 243.1 L 11.435 12 Q 12 0 24 0 Z"
-  );
+  clip-path: url("#consultation-image-shape");
 }
 .consultation__panel {
   position: absolute;
@@ -1646,10 +1644,7 @@ img {
   overflow: hidden;
   background: #016596;
   color: #f6f7f9;
-  clip-path: polygon(2.681% 0, 100% 0, 97.319% 100%, 0 100%);
-  clip-path: path(
-    "M 32 0 H 734 Q 746 0 744.868 12 L 727.132 200 Q 726 212 714 212 H 12 Q 0 212 1.132 200 L 18.868 12 Q 20 0 32 0 Z"
-  );
+  clip-path: url("#consultation-panel-shape");
   direction: rtl;
   text-align: right;
 }
@@ -2161,14 +2156,14 @@ img {
   .consultation > img {
     width: 44.84375%;
     height: 100%;
-    clip-path: polygon(2.1% 0, 100% 0, 97.9% 100%, 0 100%);
+    clip-path: url("#consultation-image-shape");
   }
   .consultation__panel {
     top: 8.447%;
     left: 41.71875%;
     width: 58.28125%;
     height: 83.105%;
-    clip-path: polygon(2.681% 0, 100% 0, 97.319% 100%, 0 100%);
+    clip-path: url("#consultation-panel-shape");
   }
   .consultation__panel h2 {
     top: 15.094%;
@@ -2263,7 +2258,7 @@ img {
   .consultation > img {
     width: 44.84375%;
     height: 100%;
-    clip-path: polygon(2.1% 0, 100% 0, 97.9% 100%, 0 100%);
+    clip-path: url("#consultation-image-shape");
   }
   .consultation__panel {
     top: 8.447%;
@@ -2271,7 +2266,7 @@ img {
     width: 58.28125%;
     height: 83.105%;
     padding: 0;
-    clip-path: polygon(2.681% 0, 100% 0, 97.319% 100%, 0 100%);
+    clip-path: url("#consultation-panel-shape");
   }
   .consultation__panel h2 {
     top: 15.094%;
