@@ -2,12 +2,12 @@
   width: 100%;
   display: flex;
   flex-direction: column;
-  color: #64748b;
+  color: var(--color-muted);
 }
 
 .row { min-width: 0; display: flex; align-items: stretch; }
-.surface { min-width: 0; flex: 1 1 auto; padding: 0; background: #eceef2; border-radius: 12px; }
-.content { min-height: 167px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: #ffffff; font-size: 12px; line-height: 20px; letter-spacing: -0.014em; }
+.surface { min-width: 0; flex: 1 1 auto; padding: 0; background: var(--color-neutral-100); border-radius: 12px; }
+.content { min-height: 167px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: var(--color-surface-canvas); font-size: 12px; line-height: 20px; letter-spacing: -0.014em; }
 .wedge { display: block; flex: 0 0 auto; max-width: none; }
 .left, .right { width: 20px; align-self: stretch; object-fit: fill; }
 .left { margin-right: -1px; transform: scaleX(-1); }

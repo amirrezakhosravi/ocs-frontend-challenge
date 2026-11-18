@@ -4,7 +4,7 @@
   position: relative;
   overflow: hidden;
   /* Figma transform: a 179px radial fade inside the 358×198.89 frame. */
-  background: radial-gradient(ellipse 50% 90% at 50% 50%, #03aef4 0%, rgba(3, 174, 244, 0) 100%);
+  background: radial-gradient(ellipse 50% 90% at 50% 50%, var(--color-primary-bright) 0%, var(--palette-brand-500-a0) 100%);
 }
 
 .media { position: absolute; inset: 0; }

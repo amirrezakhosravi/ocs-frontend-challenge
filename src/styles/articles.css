@@ -5,7 +5,7 @@
   height: 712.370361px;
   margin-top: 0;
   overflow: hidden;
-  background: transparent;
+  background: var(--palette-transparent);
 }
 .articles::before {
   content: "";
@@ -27,7 +27,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: #f6f7f9;
+  background: var(--color-neutral-50);
   pointer-events: none;
 }
 .articles > .wrap {
@@ -59,15 +59,15 @@
   flex: 0 0 40px;
   display: grid;
   place-items: center;
-  border: 0.5px solid #016596;
+  border: 0.5px solid var(--color-primary);
   border-radius: 8px;
-  background: transparent;
+  background: var(--palette-transparent);
   padding: 0;
   cursor: pointer;
 }
 .article-controls button.article-controls__primary {
-  border-color: #016596;
-  background: #016596;
+  border-color: var(--color-primary);
+  background: var(--color-primary);
 }
 .article-controls button:disabled {
   cursor: default;
@@ -86,7 +86,7 @@
 .articles__heading .section-heading h2 {
   height: 36px;
   margin: 0;
-  color: #016596;
+  color: var(--color-primary);
   font-size: 24px;
   font-weight: 600;
   line-height: 36px;
@@ -96,12 +96,12 @@
   width: 24px;
   height: 4px;
   margin: 4px 0 0 auto;
-  background: linear-gradient(90deg, rgba(240, 165, 16, 0), #f0a510);
+  background: linear-gradient(90deg, var(--palette-saffron-500-a0), var(--color-saffron));
 }
 .articles__heading .section-heading p {
   height: 26px;
   margin: 4px 0 0;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -166,7 +166,7 @@
   height: 210.370392px;
   overflow: hidden;
   border-radius: 12px 12px 0 0;
-  background: #03aef4;
+  background: var(--color-primary-bright);
 }
 .article-card__image > img {
   object-fit: cover;
@@ -187,8 +187,8 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  color: #f8fafc;
-  background: rgba(15, 23, 42, 0.4);
+  color: var(--color-neutral-25);
+  background: var(--color-overlay);
   backdrop-filter: blur(5.16px);
   font-size: 14px;
   font-weight: 500;
@@ -203,12 +203,12 @@
   right: 0;
   left: 0;
   height: 238px;
-  color: #23272e;
+  color: var(--color-neutral-950);
   text-align: right;
   background:
     url("/assets/icons/articles/I1-3726-3626-71607-763-1463.svg") center top /
       100% 20px no-repeat,
-    linear-gradient(#fff, #fff) center 19px / 100% 200px no-repeat,
+    linear-gradient(var(--color-surface-canvas), var(--color-surface-canvas)) center 19px / 100% 200px no-repeat,
     url("/assets/icons/articles/I1-3726-3626-71607-763-1454.svg") center
       bottom / 100% 20px no-repeat;
 }
@@ -236,7 +236,7 @@
   height: 52px;
   margin: 12px 0 0;
   overflow: hidden;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -255,7 +255,7 @@
   display: grid;
   place-items: center;
   border-radius: 8px;
-  background: #dff3ff;
+  background: var(--color-primary-pale);
 }
 .article-card__body > a img {
   width: 20px;
@@ -269,12 +269,12 @@
   right: 24px;
   width: 114px;
   height: 86px;
-  color: #016596;
+  color: var(--color-primary);
   text-align: center;
   background:
     url("/assets/icons/articles/I1-3726-3626-71566-763-1500-763-1463.svg")
       center top / 100% 20px no-repeat,
-    linear-gradient(#d5dae2, #d5dae2) center 19px / 100% 48px no-repeat,
+    linear-gradient(var(--color-border-default), var(--color-border-default)) center 19px / 100% 48px no-repeat,
     url("/assets/icons/articles/I1-3726-3626-71566-763-1500-763-1454.svg")
       center bottom / 100% 20px no-repeat;
 }
@@ -291,8 +291,8 @@
   gap: 4px;
   direction: ltr;
   border-radius: 999px;
-  color: #f8fafc;
-  background: #0f172a;
+  color: var(--color-neutral-25);
+  background: var(--palette-slate-950);
   font-size: 14px;
   font-weight: 500;
   line-height: 22px;
@@ -311,7 +311,7 @@
   left: 20.5px;
   width: 73px;
   height: 20px;
-  color: #016596;
+  color: var(--color-primary);
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;
@@ -327,7 +327,7 @@
   justify-content: center;
   gap: 8px;
   direction: ltr;
-  color: #016596;
+  color: var(--color-primary);
   font-size: 18px;
   font-weight: 400;
   line-height: 28px;
@@ -400,7 +400,7 @@
     height: auto;
     margin-top: 0;
     padding: 70px 0 45px;
-    background: transparent;
+    background: var(--palette-transparent);
     overflow: hidden;
   }
   .articles::before {

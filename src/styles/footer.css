@@ -4,7 +4,7 @@
   margin-top: 40px;
   position: relative;
   z-index: 1;
-  color: #f6f7f9;
+  color: var(--color-neutral-50);
   overflow: hidden;
 }
 .site-footer::before {
@@ -26,7 +26,7 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: #23272e;
+  background: var(--color-neutral-950);
 }
 .site-footer__inner {
   position: relative;
@@ -66,7 +66,7 @@
 .newsletter h2 {
   height: 32px;
   margin: 0;
-  color: #f6f7f9;
+  color: var(--color-neutral-50);
   font-size: 20px;
   font-weight: 600;
   line-height: 32px;
@@ -76,7 +76,7 @@
   width: 24px;
   height: 4px;
   margin: 0;
-  background: linear-gradient(90deg, #23272e, #f6c11b);
+  background: linear-gradient(90deg, var(--color-neutral-950), var(--color-saffron-light));
 }
 .newsletter__fields {
   width: 360px;
@@ -94,9 +94,9 @@
 .newsletter input {
   width: 304px;
   height: 48px;
-  border: 1px solid #526077;
-  color: #f6f7f9;
-  background: #343a46;
+  border: 1px solid var(--color-neutral-600);
+  color: var(--color-neutral-50);
+  background: var(--color-neutral-900);
   border-radius: 8px;
   padding: 0 44px 0 16px;
   text-align: right;
@@ -115,7 +115,7 @@
   height: 20px;
 }
 .newsletter input::placeholder {
-  color: #b1bac8;
+  color: var(--color-neutral-300);
   opacity: 1;
 }
 .newsletter button {
@@ -123,7 +123,7 @@
   height: 48px;
   flex: 0 0 48px;
   padding: 0;
-  background: #016596;
+  background: var(--color-primary);
   border: 0;
   border-radius: 10px;
   cursor: pointer;
@@ -161,7 +161,7 @@
 .footer-brand h2 {
   height: 36px;
   margin: 0;
-  color: #f6f7f9;
+  color: var(--color-neutral-50);
   font-size: 24px;
   font-weight: 600;
   line-height: 36px;
@@ -170,7 +170,7 @@
 .footer-brand p {
   height: 26px;
   margin: 0;
-  color: #b1bac8;
+  color: var(--color-neutral-300);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -182,7 +182,7 @@
   flex: 0 0 58px;
   padding: 16px 32px;
   border-radius: 12px;
-  background: #343a46;
+  background: var(--color-neutral-900);
 }
 .footer-nav__links {
   width: 1184px;
@@ -195,7 +195,7 @@
 }
 .footer-nav a {
   height: 26px;
-  color: #b1bac8;
+  color: var(--color-neutral-300);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -206,7 +206,7 @@
   gap: 4px;
 }
 .footer-nav a:first-child {
-  color: #f6f7f9;
+  color: var(--color-neutral-50);
 }
 .footer-nav a img {
   width: 12px;
@@ -251,7 +251,7 @@
 .social-links a {
   width: 40px;
   height: 40px;
-  border: 1px solid #526077;
+  border: 1px solid var(--color-neutral-600);
   border-radius: 8px;
   display: grid;
   place-items: center;
@@ -268,7 +268,7 @@
   justify-content: flex-end;
   gap: 16px;
   direction: ltr;
-  color: #f6f7f9;
+  color: var(--color-neutral-50);
 }
 .contact-details > a,
 .contact-details > p {
@@ -322,7 +322,7 @@
   height: 20px;
 }
 .contact-details small {
-  color: #b1bac8;
+  color: var(--color-neutral-300);
   font-size: 12px;
   font-weight: 400;
   line-height: 20px;
@@ -343,7 +343,7 @@
   align-items: center;
   justify-content: space-between;
   direction: ltr;
-  color: #b1bac8;
+  color: var(--color-neutral-300);
   font-size: 16px;
   font-weight: 400;
   line-height: 26px;
@@ -362,7 +362,7 @@
 }
 .footer-bottom p:last-child {
   width: 873px;
-  color: #f0a510;
+  color: var(--color-saffron);
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -377,7 +377,7 @@
   width: 24px;
   height: 4px;
   margin: 0;
-  background: linear-gradient(90deg, rgba(240, 165, 16, 0), #f0a510);
+  background: linear-gradient(90deg, var(--palette-saffron-500-a0), var(--color-saffron));
 }
 @media (max-width: 1350px) {
   .footer-brand {

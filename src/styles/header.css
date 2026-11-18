@@ -11,8 +11,8 @@
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr) 20px;
   direction: ltr;
-  filter: drop-shadow(0 10px 12.75px rgba(15, 23, 42, 0.1))
-    drop-shadow(0 4px 5.1px rgba(15, 23, 42, 0.05));
+  filter: drop-shadow(0 10px 12.75px var(--palette-slate-950-a10))
+    drop-shadow(0 4px 5.1px var(--palette-slate-950-a05));
 }
 .topbar__edge {
   display: block;
@@ -22,7 +22,7 @@
 .topbar__inner {
   height: 64px;
   padding: 16px;
-  background: #fff;
+  background: var(--color-surface-canvas);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -64,13 +64,13 @@
   height: 22px;
 }
 .topbar__home {
-  color: #343a46;
+  color: var(--color-ink);
 }
 .topbar__consult {
   width: 62px;
   flex: 0 0 62px;
   justify-content: center;
-  color: #016596;
+  color: var(--color-primary);
 }
 .topbar__home img,
 .topbar__consult img,
@@ -83,9 +83,9 @@
   height: 32px;
   padding: 0 12px;
   justify-content: center;
-  border: 0.5px solid #d5dae2;
+  border: 0.5px solid var(--color-border-default);
   border-radius: 6px;
-  color: #3a4352;
+  color: var(--color-neutral-850);
   letter-spacing: -0.024em;
 }
 @media (max-width: 700px) {

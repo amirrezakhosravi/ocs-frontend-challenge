@@ -21,7 +21,7 @@
   align-items: center;
   flex-direction: column;
   gap: 4px;
-  color: #343a46;
+  color: var(--color-ink);
   font-size: 12px;
   line-height: 20px;
   letter-spacing: -0.014em;
@@ -32,7 +32,7 @@
   height: 88px;
   overflow: hidden;
   clip-path: url(#story-photo-shape);
-  background: #e9edf1;
+  background: var(--color-neutral-150);
   position: relative;
 }
 .shortcut__image img {
@@ -49,7 +49,7 @@
   display: flex;
   flex-direction: column;
   gap: 48px;
-  background: linear-gradient(180deg, #fff, #dff3ff);
+  background: linear-gradient(180deg, var(--color-surface-canvas), var(--color-primary-pale));
   position: relative;
 }
 .hero__inner {
@@ -67,7 +67,7 @@
   clip-path: url("#hero-slider-image-shape");
   position: relative;
   isolation: isolate;
-  background: #d5dae2;
+  background: var(--color-neutral-200);
 }
 .hero__visual .hero__slide-image {
   z-index: 0;
@@ -120,7 +120,7 @@
   gap: 12px;
 }
 .eyebrow {
-  color: #f0a510;
+  color: var(--color-saffron);
   font-size: 20px;
   line-height: 32px;
   letter-spacing: -0.014em;
@@ -168,8 +168,8 @@
   height: 24px;
   display: inline-flex;
   align-items: center;
-  color: #f8fafc;
-  background: #0f172a;
+  color: var(--color-neutral-25);
+  background: var(--palette-slate-950);
   border-radius: 999px;
   padding: 0 8px;
   font-size: 14px;
@@ -179,7 +179,7 @@
 }
 .hero__description {
   width: 100%;
-  color: #64748b;
+  color: var(--color-muted);
   font-size: 12px;
   line-height: 20px;
   letter-spacing: -0.014em;
@@ -194,8 +194,8 @@
   align-items: center;
   justify-content: center;
   direction: ltr;
-  color: #dff3ff;
-  background: #016596;
+  color: var(--color-primary-pale);
+  background: var(--color-primary);
   border-radius: 10px;
   font-size: 18px;
   line-height: 28px;
@@ -225,8 +225,8 @@
   border: 0;
   font-family: inherit;
   cursor: pointer;
-  background: transparent;
-  color: #64748b;
+  background: var(--palette-transparent);
+  color: var(--color-muted);
   border-radius: 0;
   font-size: 14px;
   font-weight: 400;
@@ -255,17 +255,17 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background: #fff;
+  background: var(--color-surface-canvas);
 }
 .hero__tabs button.is-active {
   height: 80px;
-  color: #b7e8ff;
+  color: var(--palette-brand-200);
 }
 .hero__tabs button.is-active::before {
   background-image: url("/assets/icons/hero-tabs/4-7544.svg");
 }
 .hero__tabs button.is-active::after {
-  background: #016596;
+  background: var(--color-primary);
 }
 .hero__tab-label {
   position: relative;
@@ -285,7 +285,7 @@
   top: 26px;
   left: 50%;
   border-radius: 999px;
-  background: #b7e8ff;
+  background: var(--palette-brand-200);
   transform: translateX(-50%);
 }
 .hero__tabs button.is-active .hero__tab-label::after {
@@ -296,7 +296,7 @@
   top: 26px;
   left: calc(50% - 32px);
   border-radius: 999px;
-  background: #03aef4;
+  background: var(--color-primary-bright);
   transform-origin: left center;
   animation: hero-tab-progress 5s linear both;
 }

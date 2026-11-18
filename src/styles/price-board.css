@@ -6,7 +6,7 @@
   height: 812px;
   margin-top: -32px;
   padding: 0;
-  background: transparent;
+  background: var(--palette-transparent);
 }
 .price-section::before,
 .price-section::after {
@@ -35,7 +35,7 @@
   gap: 24px;
   padding: 40px;
   overflow: hidden;
-  background: #eff9ff;
+  background: var(--color-primary-soft);
 }
 .price-section .section-heading {
   flex: 0 0 74px;
@@ -52,7 +52,7 @@
   height: 4px;
   margin-top: 4px;
   border-radius: 999px;
-  background: linear-gradient(90deg, rgba(240, 165, 16, 0) 0%, #f0a510 100%);
+  background: linear-gradient(90deg, var(--palette-saffron-500-a0) 0%, var(--color-saffron) 100%);
 }
 .price-section .section-heading p {
   margin-top: 4px;
@@ -76,7 +76,7 @@
   width: 72px;
   height: 221px;
   pointer-events: none;
-  background: linear-gradient(90deg, #eff9ff 0%, rgba(239, 249, 255, 0) 100%);
+  background: linear-gradient(90deg, var(--color-primary-soft) 0%, var(--palette-brand-50-a0) 100%);
 }
 .vehicle-list {
   position: absolute;
@@ -133,14 +133,14 @@
   height: 86px;
   margin-right: 8px;
   padding: 8px 12px 24px;
-  background: #dff3ff;
+  background: var(--color-primary-pale);
   border-radius: 12px 12px 12px 0;
   text-align: right;
 }
 .vehicle-card__meta h3 {
   margin: 0;
   height: 22px;
-  color: #23272e;
+  color: var(--color-neutral-950);
   font-size: 14px;
   line-height: 22px;
   font-weight: 500;
@@ -163,7 +163,7 @@
   height: 28px;
   display: grid;
   place-items: center;
-  border: 1px solid #d5dae2;
+  border: 1px solid var(--color-border-default);
   border-radius: 4px;
 }
 .vehicle-card__price {
@@ -177,7 +177,7 @@
   font-size: 14px;
   line-height: 22px;
   letter-spacing: -0.014em;
-  color: #3a4352;
+  color: var(--color-neutral-850);
 }
 .vehicle-card__price img {
   width: 22px;
@@ -203,8 +203,8 @@
   overflow: hidden;
   border-radius: 0 0 12px 12px;
   box-shadow:
-    0 10px 12.75px #0f172a1a,
-    0 4px 5.1px #0f172a0d;
+    0 10px 12.75px var(--palette-slate-950-a10),
+    0 4px 5.1px var(--palette-slate-950-a05);
 }
 .vehicle-card__photo > img:first-child {
   object-fit: fill;
@@ -248,8 +248,8 @@
   gap: 12px;
   direction: rtl;
   padding: 0 24px 16px;
-  color: #fff;
-  background: linear-gradient(180deg, #0000, #000);
+  color: var(--palette-white);
+  background: linear-gradient(180deg, var(--palette-black-transparent), var(--palette-black));
   font-size: 12px;
   line-height: 20px;
   letter-spacing: -0.014em;
@@ -261,7 +261,7 @@
   right: 0;
   width: 160px;
   height: 221px;
-  color: #f8fafc;
+  color: var(--color-neutral-25);
   text-align: right;
 }
 .price-promo::before,
@@ -295,10 +295,10 @@
   left: 0;
   right: 0;
   height: 183px;
-  background: #8695aa;
+  background: var(--color-neutral-400);
 }
 .price-promo--truck .price-promo__surface {
-  background: #2fc3ff;
+  background: var(--palette-sky-400);
 }
 .price-promo strong,
 .price-promo small {
@@ -362,8 +362,8 @@
   border: 0;
   padding: 0;
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 4px 8px #0f172a26;
+  background: var(--color-surface-canvas);
+  box-shadow: 0 4px 8px var(--palette-slate-950-a15);
   cursor: pointer;
 }
 .listing-row__next:disabled {
@@ -378,7 +378,7 @@
   align-items: center;
   gap: 8px;
   direction: ltr;
-  color: #016596;
+  color: var(--color-primary);
   font-size: 18px;
   line-height: 28px;
 }
@@ -387,7 +387,7 @@
     height: auto;
     min-height: 0;
     margin-top: 0;
-    background: #eff9ff;
+    background: var(--color-primary-soft);
     border-radius: 12px;
   }
   .price-section::before,
@@ -400,7 +400,7 @@
     overflow: visible;
     padding: 36px 24px;
     gap: 20px;
-    background: transparent;
+    background: var(--palette-transparent);
   }
   .price-section .section-heading {
     flex: 0 0 auto;

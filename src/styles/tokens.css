@@ -1,22 +1,107 @@
-/* tokens: extracted from app/globals.css; keep component breakpoints co-located. */
+/*
+ * Design tokens
+ * Palette tokens are the only place where raw colors are declared.
+ * Semantic tokens describe intent and are preferred by components.
+ */
+:root {
+  /* Core */
+  --palette-transparent: transparent;
+  --palette-white: #fff;
+  --palette-black: #000;
+  --palette-black-transparent: #0000;
+
+  /* Brand and blue */
+  --palette-brand-950: #05314c;
+  --palette-brand-900: #074e73;
+  --palette-brand-700: #016596;
+  --palette-info-700: #0071a9;
+  --palette-brand-500: #03aef4;
+  --palette-sky-400: #2fc3ff;
+  --palette-sky-300: #35bdf3;
+  --palette-brand-200: #b7e8ff;
+  --palette-brand-100: #dff3ff;
+  --palette-brand-50: #eff9ff;
+
+  /* Neutral */
+  --palette-slate-950: #0f172a;
+  --palette-neutral-950: #23272e;
+  --palette-neutral-900: #343a46;
+  --palette-neutral-850: #3a4352;
+  --palette-neutral-700: #526077;
+  --palette-neutral-600: #64748b;
+  --palette-neutral-500: #8695aa;
+  --palette-neutral-450: #94a3b8;
+  --palette-neutral-400: #b1bac8;
+  --palette-neutral-300: #d5dae2;
+  --palette-neutral-200: #e2e8f0;
+  --palette-neutral-150: #e9edf1;
+  --palette-neutral-100: #eceef2;
+  --palette-neutral-50: #f6f7f9;
+  --palette-neutral-25: #f8fafc;
+
+  /* Saffron and warning */
+  --palette-saffron-900: #8f4511;
+  --palette-warning-700: #b45309;
+  --palette-saffron-600: #e8a500;
+  --palette-saffron-500: #f0a510;
+  --palette-warning-500: #f59e0b;
+  --palette-saffron-400: #f6c11b;
+  --palette-saffron-300: #ffcf36;
+  --palette-warning-50: #fffbea;
+
+  /* Success */
+  --palette-success-700: #15803d;
+  --palette-success-500: #22c55e;
+  --palette-success-50: #f0fdf4;
+
+  /* Danger */
+  --palette-danger-700: #b91c1c;
+  --palette-danger-500: #ef4444;
+  --palette-danger-50: #fef2f2;
+
+  /* Alpha palette */
+  --palette-black-a08: rgb(0 0 0 / 8%);
+  --palette-slate-950-a05: rgb(15 23 42 / 5%);
+  --palette-slate-950-a10: rgb(15 23 42 / 10%);
+  --palette-slate-950-a15: rgb(15 23 42 / 15%);
+  --palette-slate-950-a40: rgb(15 23 42 / 40%);
+  --palette-brand-500-a0: rgb(3 174 244 / 0%);
+  --palette-brand-50-a0: rgb(239 249 255 / 0%);
+  --palette-saffron-500-a0: rgb(240 165 16 / 0%);
+
+  /* Semantic aliases */
+  --color-surface-canvas: var(--palette-white);
+  --color-surface-inverse: var(--palette-neutral-950);
+  --color-text-primary: var(--palette-neutral-900);
+  --color-text-secondary: var(--palette-neutral-600);
+  --color-text-inverse: var(--palette-neutral-25);
+  --color-border-default: var(--palette-neutral-300);
+  --color-focus-ring: var(--palette-sky-300);
+  --color-overlay: var(--palette-slate-950-a40);
+}
+
 @theme {
-  --color-primary: #016596;
-  --color-primary-deep: #074e73;
-  --color-primary-bright: #03aef4;
-  --color-primary-pale: #dff3ff;
-  --color-primary-soft: #eff9ff;
-  --color-saffron: #f0a510;
-  --color-saffron-light: #f6c11b;
-  --color-ink: #343a46;
-  --color-muted: #64748b;
-  --color-neutral-50: #f6f7f9;
-  --color-neutral-100: #eceef2;
-  --color-neutral-200: #d5dae2;
-  --color-neutral-300: #b1bac8;
-  --color-neutral-400: #8695aa;
-  --color-neutral-900: #343a46;
-  --color-neutral-600: #526077;
-  --color-neutral-950: #23272e;
+  --color-primary: var(--palette-brand-700);
+  --color-primary-deep: var(--palette-brand-900);
+  --color-primary-bright: var(--palette-brand-500);
+  --color-primary-pale: var(--palette-brand-100);
+  --color-primary-soft: var(--palette-brand-50);
+  --color-saffron: var(--palette-saffron-500);
+  --color-saffron-light: var(--palette-saffron-400);
+  --color-ink: var(--palette-neutral-900);
+  --color-muted: var(--palette-neutral-600);
+  --color-neutral-25: var(--palette-neutral-25);
+  --color-neutral-50: var(--palette-neutral-50);
+  --color-neutral-100: var(--palette-neutral-100);
+  --color-neutral-150: var(--palette-neutral-150);
+  --color-neutral-200: var(--palette-neutral-300);
+  --color-neutral-300: var(--palette-neutral-400);
+  --color-neutral-400: var(--palette-neutral-500);
+  --color-neutral-450: var(--palette-neutral-450);
+  --color-neutral-600: var(--palette-neutral-700);
+  --color-neutral-850: var(--palette-neutral-850);
+  --color-neutral-900: var(--palette-neutral-900);
+  --color-neutral-950: var(--palette-neutral-950);
   --font-sans:
     var(--font-peyda), "Vazirmatn", "Noto Sans Arabic", Tahoma, sans-serif;
   --font-brand: "Poppins", Arial, sans-serif;

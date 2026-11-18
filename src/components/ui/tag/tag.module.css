@@ -1,6 +1,6 @@
 .tag {
-  --tag-bg: #ffffff;
-  --tag-fg: #0f172a;
+  --tag-bg: var(--palette-white);
+  --tag-fg: var(--palette-slate-950);
   height: 24px;
   display: inline-flex;
   align-items: center;
@@ -46,34 +46,34 @@
   min-width: 0;
 }
 
-.tag[data-color="neutral"][data-variant="soft"] { --tag-bg: #f8fafc; --tag-fg: #0f172a; }
-.tag[data-color="neutral"][data-variant="solid"] { --tag-bg: #0f172a; --tag-fg: #f8fafc; }
-.tag[data-color="brand"][data-variant="soft"] { --tag-bg: #eff9ff; --tag-fg: #016596; }
-.tag[data-color="brand"][data-variant="solid"] { --tag-bg: #016596; --tag-fg: #f8fafc; }
-.tag[data-color="success"][data-variant="soft"] { --tag-bg: #f0fdf4; --tag-fg: #15803d; }
-.tag[data-color="success"][data-variant="solid"] { --tag-bg: #22c55e; --tag-fg: #f8fafc; }
-.tag[data-color="warning"][data-variant="soft"] { --tag-bg: #fffbea; --tag-fg: #b45309; }
-.tag[data-color="warning"][data-variant="solid"] { --tag-bg: #f59e0b; --tag-fg: #f8fafc; }
-.tag[data-color="error"][data-variant="soft"] { --tag-bg: #fef2f2; --tag-fg: #b91c1c; }
-.tag[data-color="error"][data-variant="solid"] { --tag-bg: #ef4444; --tag-fg: #f8fafc; }
-.tag[data-color="info"][data-variant="soft"] { --tag-bg: #eff9ff; --tag-fg: #0071a9; }
-.tag[data-color="info"][data-variant="solid"] { --tag-bg: #0071a9; --tag-fg: #f8fafc; }
+.tag[data-color="neutral"][data-variant="soft"] { --tag-bg: var(--color-neutral-25); --tag-fg: var(--palette-slate-950); }
+.tag[data-color="neutral"][data-variant="solid"] { --tag-bg: var(--palette-slate-950); --tag-fg: var(--color-neutral-25); }
+.tag[data-color="brand"][data-variant="soft"] { --tag-bg: var(--color-primary-soft); --tag-fg: var(--color-primary); }
+.tag[data-color="brand"][data-variant="solid"] { --tag-bg: var(--color-primary); --tag-fg: var(--color-neutral-25); }
+.tag[data-color="success"][data-variant="soft"] { --tag-bg: var(--palette-success-50); --tag-fg: var(--palette-success-700); }
+.tag[data-color="success"][data-variant="solid"] { --tag-bg: var(--palette-success-500); --tag-fg: var(--color-neutral-25); }
+.tag[data-color="warning"][data-variant="soft"] { --tag-bg: var(--palette-warning-50); --tag-fg: var(--palette-warning-700); }
+.tag[data-color="warning"][data-variant="solid"] { --tag-bg: var(--palette-warning-500); --tag-fg: var(--color-neutral-25); }
+.tag[data-color="error"][data-variant="soft"] { --tag-bg: var(--palette-danger-50); --tag-fg: var(--palette-danger-700); }
+.tag[data-color="error"][data-variant="solid"] { --tag-bg: var(--palette-danger-500); --tag-fg: var(--color-neutral-25); }
+.tag[data-color="info"][data-variant="soft"] { --tag-bg: var(--color-primary-soft); --tag-fg: var(--palette-info-700); }
+.tag[data-color="info"][data-variant="solid"] { --tag-bg: var(--palette-info-700); --tag-fg: var(--color-neutral-25); }
 
 .tag[data-variant="onImage"] {
-  --tag-fg: #f8fafc;
-  background: color-mix(in srgb, var(--tag-bg) 40%, transparent);
+  --tag-fg: var(--color-neutral-25);
+  background: color-mix(in srgb, var(--tag-bg) 40%, var(--palette-transparent));
   backdrop-filter: blur(12px);
 }
 
-.tag[data-color="neutral"][data-variant="onImage"] { --tag-bg: #0f172a; }
-.tag[data-color="brand"][data-variant="onImage"] { --tag-bg: #016596; }
-.tag[data-color="success"][data-variant="onImage"] { --tag-bg: #22c55e; }
-.tag[data-color="warning"][data-variant="onImage"] { --tag-bg: #f59e0b; }
-.tag[data-color="error"][data-variant="onImage"] { --tag-bg: #ef4444; }
-.tag[data-color="info"][data-variant="onImage"] { --tag-bg: #0071a9; }
+.tag[data-color="neutral"][data-variant="onImage"] { --tag-bg: var(--palette-slate-950); }
+.tag[data-color="brand"][data-variant="onImage"] { --tag-bg: var(--color-primary); }
+.tag[data-color="success"][data-variant="onImage"] { --tag-bg: var(--palette-success-500); }
+.tag[data-color="warning"][data-variant="onImage"] { --tag-bg: var(--palette-warning-500); }
+.tag[data-color="error"][data-variant="onImage"] { --tag-bg: var(--palette-danger-500); }
+.tag[data-color="info"][data-variant="onImage"] { --tag-bg: var(--palette-info-700); }
 
 .tag[data-color="white"] {
-  --tag-bg: #ffffff;
-  --tag-fg: #0f172a;
-  border: 0.5px solid #eceef2;
+  --tag-bg: var(--palette-white);
+  --tag-fg: var(--palette-slate-950);
+  border: 0.5px solid var(--color-neutral-100);
 }

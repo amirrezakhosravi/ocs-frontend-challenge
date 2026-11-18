@@ -5,7 +5,7 @@
   width: 100%;
   height: 100px;
   margin-top: 0;
-  color: #dff3ff;
+  color: var(--color-primary-pale);
   overflow: hidden;
 }
 .currency-ticker::before,
@@ -16,7 +16,7 @@
   left: 0;
   width: 100%;
   height: 32px;
-  background: #074e73;
+  background: var(--color-primary-deep);
   pointer-events: none;
 }
 .currency-ticker::before {
@@ -37,7 +37,7 @@
   display: flex;
   align-items: center;
   direction: ltr;
-  background: #074e73;
+  background: var(--color-primary-deep);
 }
 .currency-ticker__rates {
   min-width: 0;
@@ -88,7 +88,7 @@
   align-items: center;
   gap: 3px;
   direction: ltr;
-  color: #f0a510;
+  color: var(--color-saffron);
 }
 .currency-ticker__price img {
   width: 22px;
@@ -102,7 +102,7 @@
 }
 .currency-ticker__currency {
   height: 22px;
-  color: #dff3ff;
+  color: var(--color-primary-pale);
   direction: rtl;
 }
 .currency-ticker__divider {
@@ -126,7 +126,7 @@
   left: -37px;
   width: 74px;
   height: 38px;
-  background: #05314c;
+  background: var(--palette-brand-950);
   filter: blur(20.64px);
   pointer-events: none;
 }
@@ -141,8 +141,8 @@
   gap: 12px;
   direction: ltr;
   border-radius: 8px;
-  background: #f0a510;
-  color: #8f4511;
+  background: var(--color-saffron);
+  color: var(--palette-saffron-900);
   font-size: 14px;
   font-weight: 400;
   line-height: 22px;

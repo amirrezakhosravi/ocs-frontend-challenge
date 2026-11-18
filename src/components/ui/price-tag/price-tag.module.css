@@ -3,7 +3,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  color: #3a4352;
+  color: var(--color-neutral-850);
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 400;
